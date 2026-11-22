@@ -15,14 +15,19 @@ approval or declares a release.
 - [Tool contracts](docs/engineering/agent-and-tools.md) and
   [developer setup](docs/engineering/bootstrap.md).
 
-The imported Node 24 baseline consumes local JSON. The four existing commands
-are `check-before`, `prototype`, `candidate`, and `reconcile`. A candidate is
+The imported Node 24 baseline consumes local JSON. The portable skill contains the implementation and its templates/schemas.
+Place the current synthetic story in a locally trusted workspace as `before.json`.
+Inspect it with `node bin/throughline.mjs review WORKSPACE`; only the human
+operator runs `node bin/throughline.mjs confirm WORKSPACE REVIEWED_SHA256`
+after reviewing that revision. Then `node bin/throughline.mjs candidate WORKSPACE`
+produces the local handoff. The other commands are `check-before`, `prototype`,
+and `reconcile`. A candidate is
 always unadopted. Reconciliation checks supplied metadata and a Before digest;
 it cannot authenticate a receipt or prove that a release happened. Keep the
 synthetic UAR and PatientGPT fixtures separate from live data.
 
 ## Continue the work
-Run `/kbd-assess phase-1-confirmed-story` in a configured harness. Define and
-adopt the real acceptance boundary before generating changes or running any
-product code. Only a separately authorized stage can compile, install or invoke
-the UAR product agent. The current tech foundation is not that stage.
+Read canonical `prometheus kbd status --json` and the active phase method
+context before changing code or running product commands. Source readiness
+and B4 verification are separate. Only a separately authorized runtime phase
+can compile, install or invoke the UAR product agent.

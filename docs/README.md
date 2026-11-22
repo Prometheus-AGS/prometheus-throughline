@@ -13,7 +13,7 @@ prove, and the reviewer evidence of what shipped. It does not grant approval.
 | [Guided discovery](storyteller/guided-discovery.md) | Interview, correction, review, and resumption |
 | [Agent, skills and tools](engineering/agent-and-tools.md) | Local and UAR contracts, adoption and execution boundaries |
 | [Bootstrap and skill sourcing](engineering/bootstrap.md) | Reproducible harness setup and needed versus deferred skills |
-| [Before / After templates](../templates/) and [schemas](../schemas/) | Canonical working artifacts; do not maintain duplicate copies |
+| [Before / After templates](../skills/storyteller/templates/) and [schemas](../skills/storyteller/schemas/) | Canonical working artifacts; do not maintain duplicate copies |
 
 Use the UAR settings journey to establish the first outcome. PatientGPT is the
 next synthetic workflow and the primary candidate for a separately approved

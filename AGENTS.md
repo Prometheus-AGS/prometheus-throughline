@@ -194,6 +194,14 @@ Backend work loads no UI guidance. Review respects user-only skills and the comp
 
 ## Throughline project policy
 
+- This project does not run project hooks or require Git Bash. Read canonical
+  KBD status, the active method context, and the selected team and role before
+  acting, and again after reconnect or compaction. The signed stage and owner
+  admission govern execution, not a local hook. Keep one writer per owned area
+  and hand off independent review at the adopted boundary. If native role or
+  policy verification is unavailable, report it; do not treat missing hooks
+  or a local copy as broadened authority.
+
 - Start with a person, a real job, and a meaningful result they can observe.
   Separate what they actually said from what we infer and what still needs a decision.
 - Use the smallest representative end-to-end behavior that proves the result.

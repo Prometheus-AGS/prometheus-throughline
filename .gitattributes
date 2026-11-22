@@ -1,0 +1,11 @@
+# Keep portable project entry points and generated OpenSpec mirrors LF.
+/AGENTS.md text eol=lf
+/CLAUDE.md text eol=lf
+/scripts/*.mjs text eol=lf
+/.agents/skills/.openspec-target text eol=lf
+/.agents/skills/openspec-*/SKILL.md text eol=lf
+/.claude/skills/openspec-*/SKILL.md text eol=lf
+/skills/storyteller/** text eol=lf
+/bin/*.mjs text eol=lf
+/verification/*.mjs text eol=lf
+/examples/*.json text eol=lf
