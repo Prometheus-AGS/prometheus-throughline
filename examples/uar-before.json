@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "before",
+  "storyId": "UAR-MODEL",
+  "revision": "v0.1-example",
+  "title": "Which model answered me?",
+  "owner": "Example product owner",
+  "intentReview": "reviewed",
+  "fixtureClass": "synthetic",
+  "narrative": {
+    "current": "A user changes a model in one chat. A saved label is not enough to know what answered, or what happened in their other chat. This is a representative scenario, not live observation of a particular build.",
+    "target": "The user picks from a provider-grouped model list, sees the effective route and origin, sends the next message, and can restore the inherited value.",
+    "alternatives": "If a route is unavailable or disallowed, show the actual route, the reason and the safe next action. Never claim the selected model answered when it did not.",
+    "customerValue": "Choose the model for this piece of work without guessing or surprising another conversation.",
+    "builderValue": "Reduce repeat configuration support and wrong-provider surprises. Measure support contacts and resolution time after rollout; no improvement is claimed."
+  },
+  "scope": {
+    "start": "Authorized test user opens two chats with two eligible sample models",
+    "end": "User checks the route after changing and clearing one override, with an unrelated chat unchanged",
+    "excluded": [
+      "Embeddings",
+      "All settings redesign",
+      "Production changes"
+    ],
+    "constraints": [
+      "Use a local authorized app",
+      "Preserve tenant and provider policy",
+      "Synthetic fixtures only for this packet"
+    ]
+  },
+  "sources": [
+    {
+      "kind": "reported",
+      "description": "User reported difficulty changing defaults and overriding a single conversation."
+    },
+    {
+      "kind": "reference",
+      "description": "Published UAR Settings Specification, proposed rules R-02, R-03, R-06, R-07 and conversation case.",
+      "ref": "https://ipfs.prometheusags.ai/ipfs/bafybeiaddn6vhaidyszeqd5wcvldskniqmae5hgkub4rmo3nql2wuorvsa/index.html"
+    },
+    {
+      "kind": "missing",
+      "description": "No baseline browser recording or actual runtime route receipt supplied."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "UAR-S01",
+      "title": "Choose, verify and clear a single-chat override",
+      "mustProve": true,
+      "actor": "Authorized chat user",
+      "trigger": "Needs a different model for the current task",
+      "promise": "Find a recognizable model and see the model that actually answered the next message. Clearing returns to inheritance without touching another chat.",
+      "recovery": "If the model cannot be used, show the known effective route or a clear failure and safe next action.",
+      "owner": "UAR settings UI and runtime owners",
+      "scenarios": [
+        {
+          "id": "UAR-V01",
+          "requirementId": "UAR-R-OVERRIDE",
+          "conditions": "Two eligible catalog models A and B, baseline A, clean conversations X and Y. No in-flight turns.",
+          "action": "Select B in X; send the next message in X and Y; clear X; send again.",
+          "observable": "The actual inference route is B for X, A for Y, then A for X after clearing. The UI names the actual route and inherited source.",
+          "oracle": "Compare rendered UI with a separately observed provider or fake-provider request trace for each correlation ID; fake-provider evidence is candidate-only.",
+          "disproof": "A stored B label with an A request, a changed Y, or no inheriting route after clearing.",
+          "evidence": "Local in-app browser screen recording and independent route observations, safe correlation IDs and build identity.",
+          "verifier": "Reviewer who did not author the settings change"
+        }
+      ]
+    },
+    {
+      "id": "UAR-S02",
+      "title": "A selected route is not available",
+      "mustProve": true,
+      "actor": "Authorized chat user",
+      "trigger": "A model stops being eligible after the UI has loaded",
+      "promise": "Understand that the selection cannot be used and what can safely happen next.",
+      "recovery": "Keep the previously valid route when permitted; otherwise fail clearly without sending to a disallowed provider.",
+      "owner": "UAR provider-policy owner",
+      "scenarios": [
+        {
+          "id": "UAR-V02",
+          "requirementId": "UAR-R-DENIAL",
+          "conditions": "One permitted route, one route denied by policy, request trace enabled for synthetic models.",
+          "action": "Attempt to select the denied route and retry a chat turn.",
+          "observable": "The app states why the choice did not take effect, and no inference request reaches the denied route.",
+          "oracle": "Independent request traces plus a known policy fixture; inspect displayed error.",
+          "disproof": "Any request reaches the denied route, or UI says the denied model answered.",
+          "evidence": "Browser screen recording and per-route request counts tied to the same run.",
+          "verifier": "Independent policy reviewer"
+        }
+      ]
+    }
+  ],
+  "gaps": [],
+  "prototype": {
+    "sceneIds": [
+      "UAR-S01",
+      "UAR-S02"
+    ],
+    "question": "Can the user distinguish chosen from actually used and restore inheritance?",
+    "task": "Choose Sample B for this chat; tell us which model answered and why; switch back to the default.",
+    "decisionRule": "A representative user can say which scope changes and identify the inherited value without coaching; note where they hesitate.",
+    "devices": "Desktop conversation UI and narrow window",
+    "designInputs": [
+      "UAR published settings specification",
+      "Approved model picker and alert design references, if available through authorized MCP"
+    ],
+    "simulationBoundary": "Prototype response labels and model availability are simulated; cannot establish real routing, latency or policy enforcement."
+  }
+}

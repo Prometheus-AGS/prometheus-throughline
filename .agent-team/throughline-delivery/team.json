@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "throughline-delivery",
+  "outcome": "Help a person correct a rough story and hand a reviewer a traceable, unadopted KBD candidate with honest evidence.",
+  "scope": "project",
+  "harness": "codex",
+  "roles": [
+    {
+      "id": "delivery-lead",
+      "description": "Own outcome and phase boundaries",
+      "prompt": "Anchor the phase in a real user job and scope. KBD remains authority; do not adopt or deploy by implication.",
+      "skills": [
+        "kbd-assess",
+        "value-scenario-discovery"
+      ],
+      "owns": [
+        "docs/product/**"
+      ],
+      "inputs": [
+        "User story",
+        "Canonical KBD state"
+      ],
+      "outputs": [
+        "Bounded outcome and exit candidate"
+      ],
+      "dependsOn": [],
+      "modelPolicy": {
+        "tier": "hard",
+        "capabilities": []
+      }
+    },
+    {
+      "id": "story-discovery",
+      "description": "Write a grounded Before and After",
+      "prompt": "Ask one neutral question at a time. Reflect corrections and distinguish confirmed details, observed evidence and inference. Open with stakes and close with a useful next action.",
+      "skills": [
+        "pmpo-elicit",
+        "better-writing"
+      ],
+      "owns": [
+        "docs/storyteller/**",
+        "templates/**"
+      ],
+      "inputs": [
+        "Synthetic scenes",
+        "Agreed outcome"
+      ],
+      "outputs": [
+        "Guided discovery and narrative templates"
+      ],
+      "dependsOn": [
+        "delivery-lead"
+      ],
+      "modelPolicy": {
+        "tier": "medium",
+        "capabilities": []
+      }
+    },
+    {
+      "id": "runtime-tooling",
+      "description": "Create the portable agent, skills and local tools",
+      "prompt": "Preserve effective no-tool boundaries. Do not execute generated code before adopted VLBV authority; never deploy UAR or contact external tools by implication.",
+      "skills": [
+        "pmpo-skill-creator",
+        "kbd-new-phase"
+      ],
+      "owns": [
+        "agents/**",
+        "skills/storyteller/**",
+        "bin/**",
+        "schemas/**",
+        "examples/**",
+        "docs/engineering/**",
+        "openspec/changes/throughline-confirmed-story/**"
+      ],
+      "inputs": [
+        "Confirmed outcome",
+        "Story templates",
+        "Pinned runtime source"
+      ],
+      "outputs": [
+        "Local agent, skill and tooling"
+      ],
+      "dependsOn": [
+        "story-discovery"
+      ],
+      "modelPolicy": {
+        "tier": "hard",
+        "capabilities": []
+      }
+    },
+    {
+      "id": "value-reviewer",
+      "description": "Independently confirm the actual user result",
+      "prompt": "Stay independent of generation and reserve execution for adopted B4/B5. Prototype and synthetic evidence cannot establish actual deployment.",
+      "skills": [
+        "adversarial-review",
+        "value-scenario-verify"
+      ],
+      "owns": [
+        "verification/**",
+        "evidence/phase-end/**"
+      ],
+      "inputs": [
+        "Adopted scope",
+        "Exact candidate and authority"
+      ],
+      "outputs": [
+        "User-observable verdict and evidence"
+      ],
+      "dependsOn": [
+        "runtime-tooling"
+      ],
+      "modelPolicy": {
+        "tier": "hard",
+        "capabilities": []
+      }
+    }
+  ]
+}

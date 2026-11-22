@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "after",
+  "storyId": "PATIENTGPT-PA",
+  "revision": "v0.1-after-example",
+  "beforeRevision": "v0.1-example",
+  "beforeSha256": "3e4e1ac63649c9f6512d7acdc59aa61c22b2d432132570955978a51e685470ea",
+  "release": {
+    "build": "patientgpt-sample",
+    "target": "synthetic-local",
+    "claim": "candidate",
+    "fixtureClass": "synthetic"
+  },
+  "reviewer": "Example clinic reviewer",
+  "narrative": {
+    "delivered": "Nothing delivered in this fixture.",
+    "delta": "Handoff proof not submitted.",
+    "userSignal": "Not collected.",
+    "businessImpact": "Hypothesis only."
+  },
+  "scenes": [
+    {
+      "id": "PA-S01",
+      "status": "not_demonstrated",
+      "evidence": [],
+      "nextAction": "Run authorized synthetic workflow first."
+    }
+  ],
+  "valueObservations": [
+    {
+      "measureId": "PA-M01",
+      "status": "not_measured",
+      "result": "No clinic timing collected.",
+      "coverage": "No eligible live sample."
+    }
+  ]
+}

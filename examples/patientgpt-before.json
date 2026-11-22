@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "before",
+  "storyId": "PATIENTGPT-PA",
+  "revision": "v0.1-example",
+  "title": "One prior-auth packet, with proof of the work",
+  "owner": "Example practice and product owners",
+  "intentReview": "reviewed",
+  "fixtureClass": "synthetic",
+  "narrative": {
+    "current": "Illustrative: the coordinator finds two similar reports, cannot safely assume they are interchangeable, and checks where the draft goes next.",
+    "target": "The coordinator drafts one packet from cited evidence and routes it to an authorized reviewer, who sees what is supported and what is missing.",
+    "alternatives": "A missing or conflicting report is flagged for review. An internal queue entry is never presented as payer receipt.",
+    "customerValue": "Less active staff time per eligible packet without more rework or loss of clinical review.",
+    "builderValue": "A measurable basis for a priced clinic pilot and a credible unit-economics decision. No sales or savings assumed."
+  },
+  "scope": {
+    "start": "A synthetic case for one named procedure and payer product enters staff preparation",
+    "end": "A correct handoff-ready artifact and accountable next action are visible",
+    "excluded": [
+      "Autonomous filing",
+      "Medical advice",
+      "Real patient records",
+      "Live payer integration claims"
+    ],
+    "constraints": [
+      "Synthetic cases for this fixture",
+      "Separate clinical review and payer receipt",
+      "Measure comparably scoped cases only"
+    ]
+  },
+  "sources": [
+    {
+      "kind": "reported",
+      "description": "Practice workflow and value opportunity discussed in the private Kevin James review; details deliberately omitted."
+    },
+    {
+      "kind": "missing",
+      "description": "No measured clinic baseline or pilot price commitment supplied to this example."
+    }
+  ],
+  "gaps": [],
+  "scenes": [
+    {
+      "id": "PA-S01",
+      "title": "Prepare a cited packet and hand it to the reviewer",
+      "mustProve": true,
+      "actor": "Prior-auth coordinator",
+      "trigger": "An eligible case enters the work queue",
+      "promise": "Show specific source references, clearly missing or conflicting items, reviewer and status.",
+      "recovery": "Route unresolved evidence to the authorized reviewer; never auto-submit or label a draft as a receipt.",
+      "owner": "Clinic operations owner",
+      "scenarios": [
+        {
+          "id": "PA-V01",
+          "requirementId": "PA-R-PACKET",
+          "conditions": "One synthetic eligible case with two reports, a known missing item, and a named authorized reviewer.",
+          "action": "Use the workflow to prepare and hand off the draft. Ask the reviewer to check cited evidence and tell us who owns the unresolved item.",
+          "observable": "Correct report citations, missing item visible, exactly one owned review task, no unauthorized payer effect.",
+          "oracle": "Independently labeled synthetic chart and practice review queue receipt; verify there is no outbound submission event.",
+          "disproof": "Wrong report citation, missing item painted as supported, duplicate or ownerless task, unauthorized submission, or false payer receipt.",
+          "evidence": "Authorized synthetic workflow capture, exact build identity, redacted queue and source checks.",
+          "verifier": "Independent authorized clinic workflow reviewer"
+        }
+      ]
+    }
+  ],
+  "valueMeasures": [
+    {
+      "id": "PA-M01",
+      "kind": "customer",
+      "metric": "Median active staff minutes per eligible handoff-ready packet, including rework",
+      "denominator": "All eligible cases in one procedure and payer lane; retain unsuccessful cases and record how censored durations are handled.",
+      "baseline": "Comparable staff-run workflow, matched case complexity and measurement window.",
+      "criterion": "Practice and product sponsor agree target and minimum useful sample before measurement. No result implied.",
+      "collection": "Time staff activity from first review to documented handoff, including corrections; report queue/payer waiting separately.",
+      "verifier": "Clinic operations reviewer"
+    },
+    {
+      "id": "PA-M02",
+      "kind": "guardrail",
+      "metric": "Unsupported evidence or false receipt incidents",
+      "denominator": "All eligible pilot handoffs and their status transitions.",
+      "baseline": "Manually verified chart and authoritative receipt records.",
+      "criterion": "No unsupported evidence, unauthorized submission or false payer receipt in accepted scenarios; maintain separate clinical review.",
+      "collection": "Independent reviewer checks source citations and actual policy/receipt events.",
+      "verifier": "Authorized clinical reviewer"
+    },
+    {
+      "id": "PA-M03",
+      "kind": "commercial",
+      "metric": "Priced practice commitment and contribution after direct costs",
+      "denominator": "Qualified practices approached for the defined workflow; report separate cohort/price.",
+      "baseline": "No priced commitment or verified margin in this example.",
+      "criterion": "Do not assert revenue until a priced agreement and billing evidence; compare contribution after support, integration and inference.",
+      "collection": "Log pilot decisions and lawful verified financial records, separately from technical telemetry.",
+      "verifier": "Product sponsor and finance"
+    }
+  ]
+}

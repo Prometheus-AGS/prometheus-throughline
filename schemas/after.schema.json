@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Throughline after",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "kind": {
+      "const": "after"
+    },
+    "storyId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+    },
+    "beforeRevision": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+    },
+    "beforeSha256": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "release": {
+      "type": "object",
+      "properties": {
+        "build": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim": {
+          "enum": [
+            "candidate",
+            "deployment"
+          ]
+        },
+        "fixtureClass": {
+          "enum": [
+            "real",
+            "synthetic"
+          ]
+        }
+      },
+      "required": [
+        "build",
+        "target",
+        "claim",
+        "fixtureClass"
+      ],
+      "additionalProperties": false
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "narrative": {
+      "type": "object",
+      "properties": {
+        "delivered": {
+          "type": "string",
+          "minLength": 1
+        },
+        "delta": {
+          "type": "string",
+          "minLength": 1
+        },
+        "userSignal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "businessImpact": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "delivered",
+        "delta",
+        "userSignal",
+        "businessImpact"
+      ],
+      "additionalProperties": false
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "status": {
+            "enum": [
+              "met",
+              "partly_met",
+              "not_met",
+              "not_demonstrated"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                },
+                "scenarioId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                },
+                "kind": {
+                  "enum": [
+                    "finished_workflow_run",
+                    "prototype",
+                    "reenactment",
+                    "illustration",
+                    "diagnostic"
+                  ]
+                },
+                "build": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fixtureClass": {
+                  "enum": [
+                    "real",
+                    "synthetic"
+                  ]
+                },
+                "outcome": {
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "inconclusive"
+                  ]
+                },
+                "observed": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sourceRef": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "verifier": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "artifactSha256": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "mediaRef": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mediaRange": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "scenarioId",
+                "kind",
+                "build",
+                "target",
+                "fixtureClass",
+                "outcome",
+                "observed",
+                "sourceRef",
+                "verifier",
+                "artifactSha256"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextAction": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "evidence",
+          "nextAction"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "valueObservations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "measureId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "status": {
+            "enum": [
+              "not_measured",
+              "measured"
+            ]
+          },
+          "result": {
+            "type": "string",
+            "minLength": 1
+          },
+          "coverage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "measureId",
+          "status",
+          "result",
+          "coverage"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "kind",
+    "storyId",
+    "revision",
+    "beforeRevision",
+    "beforeSha256",
+    "release",
+    "reviewer",
+    "narrative",
+    "scenes"
+  ],
+  "additionalProperties": false
+}

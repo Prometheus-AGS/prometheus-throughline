@@ -1,0 +1,87 @@
+{
+  "name": "Prometheus Throughline",
+  "description": "Turn a rough user story into a traceable candidate and independently reviewed outcome.",
+  "activePhase": "phase-1-confirmed-story",
+  "verificationMethod": "VLBV",
+  "worktreeRoot": "${HOME}/.claude/worktrees",
+  "maxChildDepth": 4,
+  "ux_profile": "advanced",
+  "spec_paths": [
+    "openspec/specs/**/spec.md",
+    "docs/product/phase-one.md"
+  ],
+  "openspec_available": true,
+  "constraint_file": ".kbd-orchestrator/constraints.md",
+  "build_health_command": null,
+  "test_command": "bash verification/uar-story.sh",
+  "lint_command": null,
+  "preferred_planning_agent": "codex",
+  "preferred_execution_agents": [
+    "codex",
+    "claude",
+    "opencode",
+    "kimi",
+    "qwen",
+    "minimax-code",
+    "zed"
+  ],
+  "agents_config": {
+    "antigravity": {
+      "entry": "SKILL.md slash commands",
+      "strengths": [
+        "multi-file features",
+        "browser verification",
+        "planning"
+      ]
+    },
+    "roo-code": {
+      "entry": "Roo Code mode in VSCode",
+      "strengths": [
+        "focused implementation",
+        "architect decisions"
+      ]
+    },
+    "cursor-agent": {
+      "entry": "Cursor Agent mode",
+      "strengths": [
+        "parallel subagent tasks",
+        "refactoring"
+      ]
+    },
+    "codex": {
+      "entry": "OpenAI Codex CLI / app",
+      "strengths": [
+        "parallel isolated tasks via git worktrees"
+      ]
+    },
+    "cline": {
+      "entry": "Cline VSCode extension",
+      "strengths": [
+        "terminal-first workflows",
+        "Plan/Act mode"
+      ]
+    },
+    "opencode": {
+      "entry": "OpenCode CLI",
+      "strengths": [
+        "quick targeted edits",
+        "file patches"
+      ]
+    }
+  },
+  "focus_project_path": "/Users/gqadonis/Projects/prometheus/prometheus-throughline",
+  "dev_command": null,
+  "workspace": {
+    "workspace_file": null,
+    "folders": [
+      {
+        "path": "/Users/gqadonis/Projects/prometheus/prometheus-throughline",
+        "role": "focus",
+        "purpose": "Active project — all KBD operations target this directory",
+        "write_access": true
+      }
+    ]
+  },
+  "specBackend": "openspec",
+  "updatedAt": "2026-11-22T00:53:27Z"
+}

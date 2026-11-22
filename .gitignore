@@ -1,0 +1,29 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.log
+node_modules/
+coverage/
+dist/
+tmp/
+.agent-team/**/runtime/
+.kbd-orchestrator/logs/
+.kbd-orchestrator/traces/
+.kbd-orchestrator/runtime/
+.prometheus/backups/
+.prometheus/learning/
+
+# prometheus-context-bootstrap
+.prometheus/.writer.lock
+.prometheus/.review-pending
+.claude/settings.json.bak.*
+
+# Machine-local receipts and broad optional bootstrap catalogs, not their protocol.
+.prometheus/recovery/
+.agent-team/**/state.json
+.agent-team/recovery/
+.kbd-orchestrator/**/hooks.log.jsonl*
+.kbd-orchestrator/**/hooks-status.json

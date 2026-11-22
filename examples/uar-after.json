@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "after",
+  "storyId": "UAR-MODEL",
+  "revision": "v0.1-after-example",
+  "beforeRevision": "v0.1-example",
+  "beforeSha256": "b7a9acb65265cffa27fb9bca5b7aa03c7b18075790daa4728e05c0e6bae1d294",
+  "release": {
+    "build": "target-sample-build",
+    "target": "synthetic-local",
+    "claim": "candidate",
+    "fixtureClass": "synthetic"
+  },
+  "reviewer": "Example reviewer",
+  "narrative": {
+    "delivered": "No finished product delivery is claimed.",
+    "delta": "Only mock or mismatched evidence below.",
+    "userSignal": "Not collected.",
+    "businessImpact": "Not measured."
+  },
+  "scenes": [
+    {
+      "id": "UAR-S01",
+      "status": "met",
+      "evidence": [
+        {
+          "id": "mock-01",
+          "scenarioId": "UAR-V01",
+          "kind": "prototype",
+          "build": "target-sample-build",
+          "target": "synthetic-local",
+          "fixtureClass": "synthetic",
+          "outcome": "passed",
+          "observed": "Synthetic fixture assertion only. No runtime or footage collected.",
+          "sourceRef": "urn:example:mock-01",
+          "verifier": "Example reviewer",
+          "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "id": "mismatch-01",
+          "scenarioId": "UAR-V01",
+          "kind": "finished_workflow_run",
+          "build": "other-sample-build",
+          "target": "synthetic-local",
+          "fixtureClass": "synthetic",
+          "outcome": "passed",
+          "observed": "Synthetic fixture assertion only. No runtime or footage collected.",
+          "sourceRef": "urn:example:mismatch-01",
+          "verifier": "Example reviewer",
+          "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "nextAction": "Run on the exact build with the accepted route oracle."
+    },
+    {
+      "id": "UAR-S02",
+      "status": "not_demonstrated",
+      "evidence": [],
+      "nextAction": "Run the denied-route scene."
+    }
+  ]
+}
