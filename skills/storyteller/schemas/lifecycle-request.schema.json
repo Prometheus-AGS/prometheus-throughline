@@ -1,0 +1,722 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Throughline local lifecycle requests",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/target"
+    },
+    {
+      "$ref": "#/$defs/prompt"
+    },
+    {
+      "$ref": "#/$defs/prompt-review"
+    },
+    {
+      "$ref": "#/$defs/import"
+    },
+    {
+      "$ref": "#/$defs/review"
+    },
+    {
+      "$ref": "#/$defs/packet"
+    },
+    {
+      "$ref": "#/$defs/decision"
+    },
+    {
+      "$ref": "#/$defs/outcome"
+    },
+    {
+      "$ref": "#/$defs/reflection"
+    }
+  ],
+  "$defs": {
+    "target": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "command": {
+          "const": "target"
+        },
+        "originDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "success": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "disproof": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "verifier": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "iterationLimit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        }
+      },
+      "required": [
+        "version",
+        "command",
+        "originDigest",
+        "parent",
+        "success",
+        "disproof",
+        "verifier",
+        "iterationLimit"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "command": {
+          "const": "prompt"
+        },
+        "originDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sceneId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+        },
+        "tool": {
+          "enum": [
+            "KnowDesign",
+            "OpenDesign",
+            "Claude Design",
+            "manual",
+            "other"
+          ]
+        },
+        "capability": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "capabilitySource": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "capabilityCheckedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "accessibility": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "export": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "syntheticData": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "toolInstructions": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "version",
+        "command",
+        "originDigest",
+        "parent",
+        "sceneId",
+        "tool",
+        "capability",
+        "capabilitySource",
+        "capabilityCheckedAt",
+        "accessibility",
+        "export",
+        "syntheticData",
+        "toolInstructions"
+      ],
+      "additionalProperties": false
+    },
+    "prompt-review": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "command": {
+          "const": "prompt-review"
+        },
+        "originDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "reviewedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "presentationDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "version",
+        "command",
+        "originDigest",
+        "parent",
+        "prompt",
+        "reviewer",
+        "reviewedAt"
+      ],
+      "additionalProperties": false
+    },
+    "import": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "command": {
+          "const": "import"
+        },
+        "originDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "promptReview": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "artifactSource": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "toolVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "revisionNote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "intakeKind": {
+          "enum": [
+            "generated",
+            "imported"
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "command",
+        "originDigest",
+        "parent",
+        "promptReview",
+        "file",
+        "artifactSource",
+        "toolVersion",
+        "revisionNote"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "command": {
+          "const": "review"
+        },
+        "originDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifact": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "reviewedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "conditions": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "device": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "task": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scenarioId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+              },
+              "result": {
+                "enum": [
+                  "met",
+                  "not_met",
+                  "inconclusive"
+                ]
+              },
+              "observation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "limit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              }
+            },
+            "required": [
+              "scenarioId",
+              "result",
+              "observation",
+              "limit"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 256
+        },
+        "path": {
+          "enum": [
+            "internal",
+            "approved-external"
+          ]
+        },
+        "consentRef": {
+          "type": "string",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "version",
+        "command",
+        "originDigest",
+        "parent",
+        "artifact",
+        "reviewer",
+        "reviewedAt",
+        "conditions",
+        "device",
+        "task",
+        "findings",
+        "path",
+        "consentRef"
+      ],
+      "additionalProperties": false
+    },
+    "packet": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "command": {
+          "const": "packet"
+        },
+        "originDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recommendation": {
+          "enum": [
+            "adopt",
+            "iterate",
+            "stop"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "risks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "minItems": 0,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "version",
+        "command",
+        "originDigest",
+        "parent",
+        "recommendation",
+        "reason",
+        "risks"
+      ],
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "command": {
+          "const": "decision"
+        },
+        "originDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "packet": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "human": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "decidedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "decision": {
+          "enum": [
+            "adopt",
+            "iterate",
+            "stop"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "presentationDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "version",
+        "command",
+        "originDigest",
+        "parent",
+        "packet",
+        "human",
+        "decidedAt",
+        "decision",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "outcome": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "command": {
+          "const": "outcome"
+        },
+        "originDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "proof": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "signature": {
+          "type": "string",
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "version",
+        "command",
+        "originDigest",
+        "parent",
+        "after",
+        "proof",
+        "signature"
+      ],
+      "additionalProperties": false
+    },
+    "reflection": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "command": {
+          "const": "reflection"
+        },
+        "originDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "conclusions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sceneId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+              },
+              "evidenceRef": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "change": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "whatWorked": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "whatFailed": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              }
+            },
+            "required": [
+              "sceneId",
+              "evidenceRef",
+              "change",
+              "whatWorked",
+              "whatFailed"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 256
+        },
+        "followUps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sceneId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+              },
+              "decision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "nextAction": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "evidenceRef": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              }
+            },
+            "required": [
+              "sceneId",
+              "decision",
+              "owner",
+              "nextAction",
+              "evidenceRef"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "version",
+        "command",
+        "originDigest",
+        "parent",
+        "outcome",
+        "conclusions",
+        "followUps"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
