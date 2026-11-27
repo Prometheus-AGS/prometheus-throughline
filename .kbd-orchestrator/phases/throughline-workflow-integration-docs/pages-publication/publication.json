@@ -1,0 +1,14 @@
+{
+  "schema": "throughline-pages-publication-v1",
+  "repository": "Prometheus-AGS/prometheus-throughline",
+  "audience": "public",
+  "destination": "https://prometheus-ags.github.io/prometheus-throughline/",
+  "environment": "github-pages",
+  "commit": "adad8615827e82fae5f4a8c35ee70e304a1b0c2c",
+  "sourceRunId": "46077198603",
+  "sourceRunAttempt": "1",
+  "sourceArtifactId": "15235042200",
+  "payloadSha256": "0f7e73049c39483a5357bb6d4a38b958e0807eb098d603d74188aa277277e357",
+  "promotionRunNumber": "4",
+  "expiresAt": "2026-11-28T02:32:59.733Z"
+}
