@@ -15,13 +15,17 @@ const maxBytes = 96 * 1024 * 1024;
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 export function demand(ok, message) { if (!ok) throw new Error(message); }
 
-function checkPublic(name, bytes) {
+function checkPublicPath(name, directory = false) {
   const parts = name.split('/');
-  demand(!parts.some(p => !/^[A-Za-z0-9_@+.~-]+$/.test(p) || p.startsWith('.') && !(parts.length === 1 && p === '.nojekyll')), 'Unexpected or private payload path: '+name);
+  demand(!parts.some(p => !/^[A-Za-z0-9_@+.~-]+$/.test(p) || p.startsWith('.') && !(!directory && parts.length === 1 && p === '.nojekyll')), 'Unexpected or private payload path: '+name);
+  demand(!/(^|\/)(?:node_modules|src|\.git|\.kbd-orchestrator|outputs|private)(?:\/|$)/i.test(name), 'Restricted output path: '+name);
+}
+
+function checkPublic(name, bytes) {
+  checkPublicPath(name);
   const type = extname(name).toLowerCase();
   const binary = ['.woff2','.woff','.ttf','.png','.ico','.jpg','.jpeg','.webp','.gif'].includes(type);
   demand(binary || ['.html','.css','.js','.json','.txt','.svg','.xml'].includes(type) || name === '.nojekyll', 'Unreviewed output type: '+name);
-  demand(!/(^|\/)(?:node_modules|src|\.git|\.kbd-orchestrator|outputs|private)(?:\/|$)/i.test(name), 'Restricted output path: '+name);
   if (binary) return;
   const content = bytes.toString('utf8');
   // Fails on real local paths, private artifacts, inline source maps, secrets, and the harmless B4 fixture.
@@ -40,7 +44,9 @@ function readPayload(file) {
   demand(statSync(file).size <= maxBytes, 'Site archive exceeds inspection limit');
   const archive = readFileSync(file);
   demand(archive.length % 512 === 0, 'Truncated site archive');
-  const files = new Map(); let marker, offset = 0;
+  const files = new Map();
+  const members = new Set();
+  let marker, offset = 0;
   const text = field => field.toString('utf8').replace(/\0.*$/s,'');
   const octal = field => {
     const value = text(field).trim();
@@ -49,14 +55,23 @@ function readPayload(file) {
   for (; offset+512 <= archive.length;) {
     const head = archive.subarray(offset,offset+512);
     if (head.every(b=>b===0)) break;
-    demand(text(head.subarray(257,263))==='ustar' && [0,48].includes(head[156]), 'Only ordinary USTAR files may be published');
+    demand(text(head.subarray(257,263))==='ustar' && [0,48,53].includes(head[156]), 'Only ordinary USTAR files and directories may be published');
     const checksum = head.reduce((sum,b,i)=>sum+(i>=148 && i<156 ? 32:b),0);
     demand(checksum===octal(head.subarray(148,156)), 'Invalid archive header checksum');
-    const name = [text(head.subarray(345,500)),text(head.subarray(0,100))].filter(Boolean).join('/');
-    demand(!files.has(name), 'Duplicate archive path: '+name);
+    const raw = [text(head.subarray(345,500)),text(head.subarray(0,100))].filter(Boolean).join('/');
+    const directory = head[156] === 53;
+    const relative = raw.replace(/^\.\//, '');
+    const name = directory ? relative.replace(/\/$/, '') : relative;
+    demand(!members.has(name), 'Duplicate archive path: '+name);
+    members.add(name);
     const size = octal(head.subarray(124,136));
     offset += 512;
     demand(offset+size<=archive.length,'Truncated member: '+name);
+    if (directory) {
+      demand(size === 0, 'Unexpected data in directory: '+raw);
+      if (raw !== './') checkPublicPath(name, true);
+      continue;
+    }
     const bytes = archive.subarray(offset,offset+size);
     checkPublic(name,bytes);
     files.set(name,sha(bytes));
@@ -74,19 +89,23 @@ function packageSite(root, output) {
   const marker=markerInfo({schema:'knowme.pages-release/v1',repository:env.GITHUB_REPOSITORY,
     commit:env.GITHUB_SHA,runId:env.GITHUB_RUN_ID,runAttempt:env.GITHUB_RUN_ATTEMPT});
   writeFileSync(join(root,'release.json'),JSON.stringify(marker)+'\n',{flag:'wx'});
-  const files=[];
+  const members=['./'];
   function visit(sub='') {
     for (const entry of readdirSync(join(root,sub),{withFileTypes:true})) {
       const path=sub?sub+'/'+entry.name:entry.name;
-      if (entry.isDirectory()) { visit(path); continue; }
+      if (entry.isDirectory()) {
+        members.push('./'+path+'/');
+        visit(path);
+        continue;
+      }
       demand(entry.isFile() && lstatSync(join(root,path)).nlink===1,'Unexpected output entry: '+path);
-      files.push(path);
+      members.push('./'+path);
     }
   }
-  visit(); files.sort();
-  execFileSync('tar',['--format=ustar','--owner=0','--group=0','--numeric-owner','--mtime=@0',
+  visit(); members.sort();
+  execFileSync('tar',['--format=ustar','--owner=0','--group=0','--numeric-owner','--no-recursion',
     '-cf',resolve(output),'-C',resolve(root),'--null','--verbatim-files-from','-T','-'],
-    {input:Buffer.from(files.join('\0')+'\0')});
+    {input:Buffer.from(members.join('\0')+'\0')});
   return readPayload(output);
 }
 
