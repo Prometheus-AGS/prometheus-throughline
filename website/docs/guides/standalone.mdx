@@ -1,0 +1,78 @@
+---
+title: Run a standalone story
+sidebar_label: Standalone
+description: Start a reading-queue story locally, review its prototype and keep an honest evidence gap.
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+Start with a project that has the two local skills, Storyteller and Project Wiring, and Node.js 22.12 or later. This walkthrough uses the Codex project layout. Substitute your installed CLI path for `.agents/bin/throughline.mjs` in a different layout. No workflow host or network service is required.
+
+If you are installing an operator-supplied pack, use its matching local installer and independently verified SHA-256. Choose a fresh project whose harness target is absent.
+
+```text
+node scripts/local-pack.mjs install PACK.json EXPECTED_SHA256 PROJECT codex
+node scripts/local-pack.mjs discover PROJECT codex EXPECTED_SHA256
+```
+
+## Review the promise
+
+In the project, create a directory named `story`. Save the <a href={useBaseUrl('/examples/before.json')} download="before.json">synthetic reading-queue Origin</a> there as `before.json`. Save the <a href={useBaseUrl('/examples/after.json')} download="after.json">matching incomplete evidence packet</a> alongside it as `after.json`. Both files are distributable examples. Preserve their bytes so the digest in the second file still identifies the first.
+
+```text
+node .agents/bin/throughline.mjs review story
+```
+
+Read scene `RESUME`. If it matches the intended task, confirm the `beforeSha256` the review actually returned. If it needs editing, revise the Origin, review again and update the packet’s corresponding Origin revision and digest before intake.
+
+```text
+node .agents/bin/throughline.mjs confirm story REVIEWED_SHA256
+node .agents/bin/throughline.mjs lifecycle story status
+```
+
+## Record the target and human decision
+
+Ask Storyteller to prepare a Target request with success “Harbor Notes remains active after refresh,” disproof “the active ID changes,” and an independent observer. Set a limit of one iteration. The request belongs in `story/target.json`. It uses the current Origin digest and ledger parent from status; the initial parent is JSON null.
+
+```text
+node .agents/bin/throughline.mjs lifecycle story target target.json
+```
+
+Ask Storyteller for a manual Markdown prompt for `RESUME`, review both prompt variants and save a local mock-up. Have one reader select *Harbor Notes* and identify the active article. Preserve what they actually said, the mock-up digest and conditions. Storyteller prepares the adoption packet from the versioned finding. A human reviews the packet and records adopt, iterate or stop. If the reader cannot tell which article is selected, keep the finding and revise the mock-up within the agreed limit.
+
+## Record the gap and reflect
+
+Inspect the sample pair even if you have only completed the Origin review.
+
+```text
+node .agents/bin/throughline.mjs reconcile story/before.json story/after.json
+```
+
+The sample includes no refresh observation. Look at the scene status and missing proof in the report, including when the process exits successfully. Once a real human decision is on record, Storyteller can prepare an Outcome request referring to `after.json`, with empty `proof` and `signature` fields. Record the open Outcome, then ask for a Reflection tied to its returned digest. Use the review record for any user signal. Assign the independent refresh observation to a named owner.
+
+```text
+node .agents/bin/throughline.mjs lifecycle story outcome outcome.json
+node .agents/bin/throughline.mjs lifecycle story reflection reflection.json
+```
+
+If the selected build is later exercised at an admitted boundary, retain the original After packet. Supply the new observations, detached signature and independently selected verifier. Confirm the Outcome cites the actual build, target and scene. A partial result remains visible even if a later observation supports the claim.
+
+## Worked example with complete scene evidence
+
+This fictional continuation shows what a reviewer could conclude **if** the following evidence existed. Keep the downloadable incomplete packet as the original. The identifiers below illustrate what to record; this handbook supplies no signed observation or release receipt.
+
+| Step | Reading-queue example |
+| --- | --- |
+| Human decision | A reader identifies *Harbor Notes* in mock-up v2. The study owner reviews that version’s packet and adopts its visible selection treatment. The reviewer records the decision and returned digest. |
+| Admitted observation | For candidate `reader-demo-2` on target `local-reader-fixture`, an independent observer records active entry `article-17` before refresh and `article-17` after refresh. Record both conditions, scene `RESUME` and scenario `RESTORE-1`. |
+| Outcome | Prepare a new After packet and retain the before/after observation artifact. The verifier’s genuine detached signature must bind its digest, the Origin, human decision, build, target, run and admission. When the CLI verifies these bindings, the resulting scene claim is “The selected entry survived one refresh on this local target.” |
+| Reflection | Link the Outcome digest and signed observation to the original promise. Keeping the selection worked in the observed refresh. The reader’s earlier recognition is a user signal from the prototype review. Time saved and behavior on other devices remain unmeasured. The study owner chooses whether to schedule a timed repeat with another reader before claiming a productivity gain. |
+
+For a real run, save the new files in the selected workspace and have Storyteller prepare a fresh Outcome request naming them. Select the trusted public key independently. Read the returned record and submit a Reflection referencing the exact Outcome digest and the reviewer’s evidence references.
+
+```text
+node .agents/bin/throughline.mjs lifecycle story outcome observed-outcome.json VERIFIER-PUBLIC.pem
+node .agents/bin/throughline.mjs lifecycle story reflection observed-reflection.json
+```
+
+If the independent signature, exact build or required scene is missing, use the open case above. Keep the human decision and the observation gap visible to the next reviewer.

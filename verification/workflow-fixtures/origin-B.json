@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "before",
+  "storyId": "B4-QUEUE-B",
+  "revision": "draft-1",
+  "title": "Resume a reading queue after a refresh",
+  "owner": "Study facilitator",
+  "intentReview": "draft",
+  "fixtureClass": "synthetic",
+  "narrative": {
+    "current": "A reader refreshes a local reading queue and loses the selected article.",
+    "target": "The same article remains selected after refresh.",
+    "alternatives": "The reader can find the title in the queue and select it again.",
+    "customerValue": "The reader can resume without searching.",
+    "builderValue": "The persisted selection can be checked against an independently read entry ID."
+  },
+  "scope": {
+    "start": "Two synthetic articles are visible in a local queue.",
+    "end": "The reader refreshes and identifies the active article.",
+    "excluded": [
+      "Account sync",
+      "Measuring time saved"
+    ],
+    "constraints": [
+      "Synthetic titles only"
+    ]
+  },
+  "sources": [
+    {
+      "kind": "reenactment",
+      "description": "Fictional example for a local walkthrough."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "RESUME",
+      "title": "Keep the selected article",
+      "mustProve": true,
+      "actor": "Reader",
+      "trigger": "Refresh the local queue",
+      "promise": "Harbor Notes remains selected after refresh.",
+      "recovery": "Select Harbor Notes from the queue again.",
+      "owner": "Study facilitator",
+      "scenarios": [
+        {
+          "id": "RESTORE-1",
+          "requirementId": "KEEP-SELECTION",
+          "conditions": "Two entries exist and Harbor Notes is selected.",
+          "action": "Refresh the queue and inspect the active entry.",
+          "observable": "Harbor Notes is still active.",
+          "oracle": "Compare independently observed entry IDs before and after refresh.",
+          "disproof": "The selected entry ID is missing or different.",
+          "evidence": "Record the observed IDs, candidate build and target.",
+          "verifier": "Independent local observer"
+        }
+      ]
+    }
+  ],
+  "gaps": []
+}

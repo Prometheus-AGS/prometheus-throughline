@@ -75,13 +75,16 @@ function publish(path, bytes, identicalOK) {
   } finally { unlinkSync(tmp); }
 }
 
-export function ledger(root, origin) {
+export function ledger(root, origin, {existing = false} = {}) {
+  const directory = existing ? path => {
+    invariant(lstatSync(path).isDirectory() && realpathSync(path) === path,'Unsafe lifecycle directory');
+  } : ensureDir;
   const base = join(root,'.throughline-story');
-  ensureDir(base);
+  directory(base);
   const dir = join(base,origin);
-  ensureDir(dir);
+  directory(dir);
   const blobs = join(dir,'blobs');
-  ensureDir(blobs);
+  directory(blobs);
   const files = readdirSync(dir).filter(n => /^\d{8}\.json$/.test(n)).sort();
   const records = [];
   let parent = null;
@@ -105,7 +108,13 @@ export function ledger(root, origin) {
       const bytes = Buffer.from(JSON.stringify(entry)+'\n');
       invariant(bytes.length <= 16_000_000,'Record exceeds maximum ledger size');
       for(const [id,body] of pending) publish(join(blobs,id),body,true);
-      publish(join(dir,slot(files.length)),bytes,false);
+      const destination = join(dir,slot(files.length));
+      try { publish(destination,bytes,false); } catch (error) {
+        if (error.code === 'EEXIST' && error.syscall === 'link' && error.dest === destination) {
+          error.ledgerConflict = true;
+        }
+        throw error;
+      }
     }
   };
 }

@@ -1,0 +1,38 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Throughline local workflow Outcome intake v1",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["version","source","projectKey","workspace","host","origin","decisionRecord","after"],
+  "properties":{
+    "version":{"const":1},
+    "source":{"enum":["kbd","openspec","speckit"]},
+    "projectKey":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "workspace":{"type":"string","minLength":1,"maxLength":1024},
+    "host":{
+      "type":"object","additionalProperties":false,
+      "required":["projectId","runId","phaseId","closureKey","disposition","scopeGaps","sourceDigest"],
+      "properties":{
+        "projectId":{"type":"string","minLength":1,"maxLength":512},
+        "runId":{"type":"string","minLength":1,"maxLength":512},
+        "phaseId":{"type":"string","minLength":1,"maxLength":512},
+        "closureKey":{"type":"string","minLength":1,"maxLength":1024},
+        "disposition":{"enum":["completed","unmet","withdrawn","superseded","partial"]},
+        "scopeGaps":{"type":"array","maxItems":256,"items":{"type":"string","minLength":1,"maxLength":2048}},
+        "sourceDigest":{"type":"string","pattern":"^[a-f0-9]{64}$"}
+      }
+    },
+    "origin":{
+      "type":"object","additionalProperties":false,"required":["storyId","revision","digest"],
+      "properties":{
+        "storyId":{"type":"string","minLength":1,"maxLength":512},
+        "revision":{"type":"string","minLength":1,"maxLength":512},
+        "digest":{"type":"string","pattern":"^[a-f0-9]{64}$"}
+      }
+    },
+    "decisionRecord":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "after":{"type":"string","minLength":1,"maxLength":1024},
+    "proof":{"type":"string","minLength":1,"maxLength":1024},
+    "signature":{"type":"string","minLength":1,"maxLength":1024}
+  }
+}

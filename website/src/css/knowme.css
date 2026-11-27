@@ -1,0 +1,61 @@
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ifm-font-family-base: Inter, system-ui, sans-serif;
+  --ifm-heading-font-family: 'Space Grotesk', system-ui, sans-serif;
+  --ifm-background-color: #f7f7f8;
+  --ifm-background-surface-color: #fff;
+  --ifm-font-color-base: #0b0f14;
+  --ifm-color-primary: #a83617;
+  --ifm-link-color: var(--ifm-color-primary);
+  --ifm-link-hover-color: var(--ifm-font-color-base);
+  --ifm-navbar-background-color: var(--ifm-background-surface-color);
+  --ifm-footer-background-color: var(--ifm-background-surface-color);
+  --ifm-footer-link-color: var(--ifm-font-color-base);
+  --ifm-menu-color: #4b5563;
+  --ifm-line-height-base: 1.65;
+  --ifm-navbar-shadow: none;
+  --rule: #c7cbd1;
+}
+[data-theme='dark'] {
+  --ifm-background-color: #0b0f14;
+  --ifm-background-surface-color: #111620;
+  --ifm-font-color-base: #e8edf3;
+  --ifm-color-primary: #ff875f;
+  --ifm-menu-color: #a7b0bc;
+  --rule: #334257;
+}
+.navbar { border-block-end: 1px solid var(--rule); }
+.navbar__brand { gap: .6rem; }
+.knowme-wordmark { font: 700 1.35rem 'Space Grotesk', sans-serif; letter-spacing: -.025em; }
+.knowme-wordmark span { color: var(--ifm-color-primary); }
+[data-theme='dark'] .knowme-wordmark span { color: #ff6a3d; }
+.markdown h1, .markdown h2 { letter-spacing: -.035em; line-height: 1.13; text-wrap: balance; }
+.markdown h1 { font-size: clamp(2.2rem, 5vw, 4rem); }
+.markdown p, .markdown li { max-inline-size: 72ch; }
+.markdown p a, .markdown li a, .footer a { text-decoration: underline; text-underline-offset: .17em; }
+:focus-visible { outline: 3px solid var(--ifm-color-primary) !important; outline-offset: 3px; }
+.throughline-intro { font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.5; margin-block: 1rem 2.25rem; }
+.workflow-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+.workflow-paths a { padding: 1rem 0; border-block-start: 1px solid var(--rule); }
+.workflow-paths strong, .workflow-paths span { display: block; }
+.workflow-paths strong { font: 700 1.25rem var(--ifm-heading-font-family); text-decoration: underline; }
+.workflow-paths span { margin-block-start: .35rem; color: var(--ifm-font-color-base); }
+@media (max-width: 576px) {
+  .workflow-paths { grid-template-columns: 1fr; }
+  .markdown { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

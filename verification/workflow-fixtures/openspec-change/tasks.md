@@ -1,0 +1,1 @@
+- [x] 1.1 Document the RESUME acceptance case for the local reader.

@@ -1,0 +1,63 @@
+name: Build KnowMe Pages candidate
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ['website/**', 'scripts/pages/**', '.github/workflows/knowme-pages-*.yml']
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.18.0'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: website
+      - run: npm run build
+        working-directory: website
+      - name: Inspect exact site archive and write its public release marker
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/site"
+          node scripts/pages/payload.mjs pack website/build "$RUNNER_TEMP/site/artifact.tar" > "$RUNNER_TEMP/inventory.json"
+          jq '{marker,payloadSha256,publicFileCount:(.files|length)}' "$RUNNER_TEMP/inventory.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Demonstrate rejection of the isolated restricted-content control
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/negative"
+          cp "$RUNNER_TEMP/site/artifact.tar" "$RUNNER_TEMP/negative/control.tar"
+          printf "%s\n" THROUGHLINE_RESTRICTED_CANARY > "$RUNNER_TEMP/negative/control.txt"
+          tar --format=ustar -rf "$RUNNER_TEMP/negative/control.tar" -C "$RUNNER_TEMP/negative" control.txt
+          if node scripts/pages/payload.mjs inspect "$RUNNER_TEMP/negative/control.tar" > "$RUNNER_TEMP/negative/log" 2>&1; then
+            echo "Restricted control was incorrectly accepted" >&2; exit 1
+          fi
+          grep -F "Restricted material in control.txt" "$RUNNER_TEMP/negative/log"
+          echo "Restricted control.txt rejected from a disposable archive copy." >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain immutable candidate for operator inspection
+        id: source
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.ref_protected
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: knowme-pages-candidate
+          path: ${{ runner.temp }}/site/artifact.tar
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Record source identity
+        if: steps.source.outcome == 'success'
+        env:
+          ARTIFACT: ${{ steps.source.outputs.artifact-id }}
+          TRANSPORT: ${{ steps.source.outputs.artifact-digest }}
+        run: echo "Source artifact $ARTIFACT, transport SHA-256 $TRANSPORT" >> "$GITHUB_STEP_SUMMARY"

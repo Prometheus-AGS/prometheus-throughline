@@ -1,0 +1,121 @@
+name: Publish approved KnowMe Pages artifact
+
+on:
+  workflow_dispatch:
+    inputs:
+      approval:
+        description: Base64 of the owner's exact signed JSON grant
+        required: true
+        type: string
+      signature:
+        description: Base64 of its detached SSH signature
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: knowme-public-pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'Prometheus-AGS/prometheus-throughline' && github.ref == 'refs/heads/main' && github.ref_protected && github.run_attempt == '1'
+    permissions:
+      contents: read
+      actions: read
+      pages: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      source: ${{ steps.grant.outputs.artifact }}
+      digest: ${{ steps.grant.outputs.digest }}
+      expires: ${{ steps.grant.outputs.expires }}
+      copy: ${{ steps.copy.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - id: grant
+        name: Verify owner, single dispatch, protected source build and public destination
+        env:
+          APPROVAL_B64: ${{ inputs.approval }}
+          SIGNATURE_B64: ${{ inputs.signature }}
+          OWNER_PUBLIC_KEY: ${{ vars.KNOWME_PAGES_OWNER_PUBLIC_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/pages/approval.mjs authorize
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          artifact-ids: ${{ steps.grant.outputs.artifact }}
+          run-id: ${{ steps.grant.outputs.run }}
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/source
+      - name: Inspect signed site payload from source transport
+        env:
+          APPROVAL_B64: ${{ inputs.approval }}
+          SIGNATURE_B64: ${{ inputs.signature }}
+          OWNER_PUBLIC_KEY: ${{ vars.KNOWME_PAGES_OWNER_PUBLIC_KEY }}
+        run: node scripts/pages/approval.mjs inspect "$RUNNER_TEMP/source/artifact.tar"
+      - id: copy
+        name: Stage original tar bytes for the Pages action in this run
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/source/artifact.tar
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          artifact-ids: ${{ steps.copy.outputs.artifact-id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/staged
+      - name: Compare both transports and retain provenance
+        env:
+          SHA256: ${{ steps.grant.outputs.digest }}
+          SOURCE: ${{ steps.grant.outputs.artifact }}
+          COPY: ${{ steps.copy.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' "$SHA256" "$RUNNER_TEMP/staged/artifact.tar" | sha256sum --check -
+          cmp "$RUNNER_TEMP/source/artifact.tar" "$RUNNER_TEMP/staged/artifact.tar"
+          echo "Main $GITHUB_SHA; source artifact $SOURCE; Pages artifact $COPY; exact payload SHA-256 $SHA256" >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Recheck the authorized attempt, private source, current main and destination
+        env:
+          EXPIRES: ${{ needs.verify.outputs.expires }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_REPOSITORY" = "Prometheus-AGS/prometheus-throughline"
+          gh api "repos/$GITHUB_REPOSITORY" | jq -e '.private == true and .default_branch == "main"'
+          gh api "repos/$GITHUB_REPOSITORY/branches/main" | jq -e --arg sha "$GITHUB_SHA" '.protected == true and .commit.sha == $sha'
+          test "$(date -u +%s)" -lt "$(date --date="$EXPIRES" +%s)"
+          gh api "repos/$GITHUB_REPOSITORY/pages" | jq -e '.public == true and .build_type == "workflow" and ((.html_url | ascii_downcase | rtrimstr("/")) == "https://prometheus-ags.github.io/prometheus-throughline")'
+      - id: deploy
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        with:
+          artifact_name: github-pages
+      - name: Record Pages URL and both artifact IDs
+        env:
+          SITE_URL: ${{ steps.deploy.outputs.page_url }}
+          SOURCE: ${{ needs.verify.outputs.source }}
+          COPY: ${{ needs.verify.outputs.copy }}
+          SHA256: ${{ needs.verify.outputs.digest }}
+        run: echo "Published $SITE_URL from $GITHUB_SHA, source $SOURCE, Pages artifact $COPY, payload SHA-256 $SHA256" >> "$GITHUB_STEP_SUMMARY"

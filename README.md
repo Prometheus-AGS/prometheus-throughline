@@ -36,6 +36,12 @@ always unadopted. Reconciliation checks supplied metadata and an Origin Story di
 it cannot authenticate a receipt or prove that a release happened. Keep the
 synthetic UAR and PatientGPT fixtures separate from live data.
 
+## Optional workflows and KnowMe documentation
+
+The integration candidate adds Outcome intake for a KBD phase, an OpenSpec 2.1.1 archived change, or a Spec Kit 1.4.5 feature. Choose the project and source explicitly. Independent observation of the selected build and scenes supplies delivery evidence. A user working without any host can follow the standalone Storyteller lifecycle.
+
+The [KnowMe documentation site source](website/) covers all four paths. The [GitHub Pages operator guide](docs/engineering/github-pages.md) describes how the private repository publishes a reviewed static artifact. This candidate awaits B4 qualification and separate first-publication approval.
+
 ## Continue the work
 Read canonical `prometheus kbd status --json` and the active phase method
 context before changing code or running product commands. Source readiness

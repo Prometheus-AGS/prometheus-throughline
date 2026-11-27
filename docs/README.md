@@ -20,6 +20,10 @@ Use the UAR settings journey to establish the first outcome. PatientGPT is the
 next synthetic workflow and the primary candidate for a separately approved
 value pilot. Do not treat either example as a report about a live customer.
 
+## Workflow integration guides
+
+The [KnowMe Docusaurus source](../website/) contains the theory, architecture and walkthroughs for standalone, KBD, OpenSpec and Spec Kit projects. The [Pages operator guide](engineering/github-pages.md) covers building a review artifact and approving its exact bytes for public deployment. The integration phase tracks source authoring separately from installed and live-site verification.
+
 ## Current scope and authority
 
 Current owner direction: complete all specified standalone skills and local Node
