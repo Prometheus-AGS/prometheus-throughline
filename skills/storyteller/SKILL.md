@@ -42,7 +42,7 @@ See [working templates and material](references/workflow.md). Ask whether the us
 ## Target Outcome, prototype and Reflection
 
 The local lifecycle commands retain versioned artifacts, decisions and evidence. Follow the
-[workflow reference](references/workflow.md); never invent an available command.
+[workflow reference](references/workflow.md). When a project uses KBD, follow the [KBD reconciliation guide](references/kbd-intake.md) to connect a closed phase to its story. For an OpenSpec archive or Spec Kit feature, use the [selected host finalize guide](references/host-finalize.md). Use the standalone lifecycle when the project has no host.
 Draft Target Outcome before implementation, then guide reviewed neutral and
 selected-tool prompts, approved generation/manual handoff, actual artifact
 intake, attributable findings, versioned iteration and a human adopt/iterate/stop

@@ -97,6 +97,11 @@ export async function runLifecycle(args) {
   }
   const ctx={root,workspace,before,origin,store,last,find,entries};
   const data=operations[kind](ctx,r,keyPath);
+  return commitLifecycle(ctx,kind,data,originBytes,requestBytes);
+}
+
+export async function commitLifecycle(ctx,kind,data,originBytes,requestBytes) {
+  const {root,workspace,before,origin,store}=ctx;
   const record={version:1,kind,origin,parent:store.parent,requestDigest:sha(requestBytes),recordedAt:new Date().toISOString(),data};
   validate(schemaFile('lifecycle-record'),record,'record');
   const entry={digest:sha(JSON.stringify(record)),record};

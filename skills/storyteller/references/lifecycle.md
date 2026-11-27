@@ -33,3 +33,17 @@ Without proof, submit the After packet with empty proof and signature strings. V
 **Reflection.** Give the exact signed receipt digest for an independent observation, a review record digest for user signal, or the Outcome digest for its recorded status. The record preserves each conclusion as an interpretation tied to a reference. Unsupported references leave the Reflection open. A qualified verifier can support measured impact only when the genuine signed observation and matching After value observation agree. A human decides backlog, external communication and other follow-ups separately.
 
 **Local custody and recovery.** Immutable-by-convention records live under the workspace's .throughline-story directory, in a separate chain per Origin digest. Numbered files each include the previous digest, and blobs store original inputs and prototype bytes by SHA-256. The human controls the local workspace. Its owner can rewrite local files, so retain independent boundary evidence and host records separately. A stale parent or competing append fails. Inspect status before a retry, especially after a post-commit failure. Reconcile an uncertain effect using the wiring receipt instead of rerunning the core transition. Reviewers must read the actual record and gaps to assess a partial result.
+
+## Import a selected workflow outcome
+
+For a project that receives results from an optional host, select the project and the source explicitly. The shared local entry point accepts a prepared, versioned [workflow intake request](../schemas/workflow-intake.schema.json).
+
+```text
+node bin/throughline.mjs workflow-intake PROJECT SOURCE REQUEST.json [VERIFIER-PUBLIC.pem]
+```
+
+Use `kbd`, `openspec`, or `speckit` for SOURCE. The selection must agree with the request. Keep the request under the selected project and its After, proof and signature files under the selected story workspace. Select the trusted public verifier independently of the imported request. The pack’s standalone lifecycle commands remain available in projects without any of these hosts.
+
+The request identifies the host operation, its disposition and scope gaps, the exact Origin revision and adopted decision. The After packet describes the observations. For a verified Outcome, supply the matching detached proof and signature as well as the independently selected public key. A completed host operation by itself establishes only its workflow state. If proof is absent, an eligible story can remain open. If prerequisites are absent, resolve the reported dependency before reconciling. If supplied proof is invalid, correct the evidence at its source before trying intake again.
+
+On a duplicate delivery, use the returned record digest to find the original append. When later evidence supports an open story, retain the open record and identify the linked successor. Source identifiers and replay receipts are part of provenance; a caller presenting a manual intake request is responsible for selecting and checking its source. For an OpenSpec archive or Spec Kit feature, use the [selected host finalize guide](host-finalize.md) to read the actual host records. For KBD, manual intake defers until the adapter reads the canonical disposition. Follow the [KBD reconciliation guide](kbd-intake.md) for direct-close setup and recovery.

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "after",
+  "storyId": "B4-QUEUE-A",
+  "revision": "open-2",
+  "beforeRevision": "draft-2",
+  "beforeSha256": "413d1a5172c2055dfccd3db00af7e990d8e13700ce19dcd2a3562c9efc478f92",
+  "release": {
+    "build": "walkthrough-only",
+    "target": "local-reader-fixture",
+    "claim": "candidate",
+    "fixtureClass": "synthetic"
+  },
+  "reviewer": "Documentation example",
+  "narrative": {
+    "delivered": "This example contains a planned refresh check.",
+    "delta": "The independent observation is missing.",
+    "userSignal": "No feedback collected.",
+    "businessImpact": "Time saved was not measured."
+  },
+  "scenes": [
+    {
+      "id": "RESUME",
+      "status": "not_demonstrated",
+      "evidence": [],
+      "nextAction": "Obtain an independently observed refresh on an admitted build and target."
+    }
+  ]
+}

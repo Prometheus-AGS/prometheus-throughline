@@ -36,6 +36,14 @@ always unadopted. Reconciliation checks supplied metadata and an Origin Story di
 it cannot authenticate a receipt or prove that a release happened. Keep the
 synthetic UAR and PatientGPT fixtures separate from live data.
 
+## Standalone and optional Prometheus Full pairing
+
+Use Storyteller locally to develop an Origin Story and record an Outcome. Throughline ships as its own skills package. Install and enable the project-specific consumer separately when pairing it with Prometheus Full.
+
+Standalone use and optional Full 1.19.0 pairing passed local macOS qualification on candidate `ab9fe746ea39`. Both direct KBD closure and the installed Full evaluator produced one evidence-linked Outcome per eligible closure. Replays preserved the same logical Outcome, and missing proof kept claims open. See the [operator binding and recovery guide](skills/storyteller/references/kbd-intake.md).
+
+Mini pairing and KnowMe Pages are follow-on milestones. OpenSpec and Spec Kit adapters are parked. First publication requires a separate approval.
+
 ## Continue the work
 Read canonical `prometheus kbd status --json` and the active phase method
 context before changing code or running product commands. Source readiness

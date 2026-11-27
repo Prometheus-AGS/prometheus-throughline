@@ -1,0 +1,522 @@
+{
+  "purpose": "full-observed",
+  "nonce": "74b018d4fc6f9e4186a9bfc05f39a7618a0b8dd400462fad",
+  "admissionSha256": "cd0a7862918a5d5d68857ab849552ea20190e3dd2ae8c9e322ee72f23e8f1430",
+  "measurementSha256": "d1080bc46f29ff97ea571bbb1945432392170b3299d0d63978a076b440c5fb1a",
+  "verdict": "PASS",
+  "results": {
+    "WI-01": {
+      "verdict": "PASS",
+      "evidence": {
+        "originDigest": "413d1a5172c2055dfccd3db00af7e990d8e13700ce19dcd2a3562c9efc478f92",
+        "outcomeDigest": "ecf44682e8d6b163c3e22b284d8086c8d931f345554ca5bc91c8fd2cdb361d13",
+        "reflectionDigest": "9bcf9a4814cf52613a73ddd17d3806249ec455fc9b12073d1351cbaea26cbfa5",
+        "hostObservation": {
+          "project": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/kbd-only-C/project",
+          "phaseId": "closure-phase",
+          "projectId": "e99fb598-0582-4245-9ba4-93aa7b31e544",
+          "runId": "project-20261127T214256Z",
+          "contractDigest": "2413313d6deb5c2e951dfc8d34ed0014901d89e8c6438055e80402787f651230",
+          "closureKey": "69825c74b775b6c46a33494f683f0074fc29c2368a1ecbaef6cae86105a9099d",
+          "rawStdout": "{\n  \"schema\": \"kbd.phase-disposition/v1\",\n  \"projectId\": \"e99fb598-0582-4245-9ba4-93aa7b31e544\",\n  \"runId\": \"project-20261127T214256Z\",\n  \"phaseId\": \"closure-phase\",\n  \"phaseStatus\": \"complete\",\n  \"contractBound\": true,\n  \"disposition\": \"CLOSED\",\n  \"binding\": {\n    \"contractPath\": \".kbd-orchestrator/phases/closure-phase/adopted-contract.json\",\n    \"contractDigest\": \"2413313d6deb5c2e951dfc8d34ed0014901d89e8c6438055e80402787f651230\",\n    \"scenarioDigests\": {\n      \"C-ABSENT-1\": \"085f9696a473f3801424adeb53c05b1dff02b1388ac6b3b61e6add4838e330ec\"\n    },\n    \"planRevision\": 1,\n    \"adoptionDecisionId\": \"contract-adoption-closure-phase-2413313d\",\n    \"bindingRevision\": 1\n  },\n  \"closure\": {\n    \"runId\": \"project-20261127T214256Z\",\n    \"contractDigest\": \"2413313d6deb5c2e951dfc8d34ed0014901d89e8c6438055e80402787f651230\",\n    \"evidenceDigest\": \"81b66fb925b0a3ea136f2bf92fab599c09cb7e00f4fbe35e10d90b0d5cfd4555\",\n    \"disposition\": \"pass\",\n    \"scenarios\": [\n      {\n        \"id\": \"C-ABSENT-1\",\n        \"status\": \"PASS\",\n        \"attempted\": \"Inspected fresh project and operator home.\",\n        \"observed\": \"All inventoried skill and registration paths are absent.\",\n        \"evidence\": \"dc1f4582fcbca4f23e701100b276d774e688e3bc858717e9d4cc3200614cf5ea\"\n      }\n    ],\n    \"budgetConsumption\": {\n      \"noProgress\": 0,\n      \"repairAttempts\": 0,\n      \"timeMinutes\": 1,\n      \"toolCalls\": 10\n    },\n    \"evidenceFacts\": {\n      \"phase\": \"closure-phase\",\n      \"projectId\": \"e99fb598-0582-4245-9ba4-93aa7b31e544\",\n      \"sourceDigests\": {\n        \"src.txt\": \"7e1aae2757745e6bdae9643795afa8ce40d50edf8ff7365fb0c051f5fde5e10b\"\n      },\n      \"budgetSource\": \"disposable C elapsed time and recorded fixture operations\"\n    },\n    \"closureKey\": \"69825c74b775b6c46a33494f683f0074fc29c2368a1ecbaef6cae86105a9099d\",\n    \"admissionVersion\": 2,\n    \"recordedAtRevision\": 10\n  },\n  \"lastRefusal\": null,\n  \"successor\": null,\n  \"consumptionHighWater\": {\n    \"noProgress\": 0,\n    \"repairAttempts\": 0,\n    \"timeMinutes\": 1,\n    \"toolCalls\": 10\n  },\n  \"awaitingSuccessor\": true,\n  \"dispatchAllowed\": false,\n  \"successorAllowed\": true\n}\n"
+        }
+      }
+    },
+    "WI-03": {
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "full": {
+            "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/direct/home/.codex/plugins/cache/full-first/prometheus-skill-pack/1.19.0",
+            "inventorySha256": "f4cb7d57f583e2a90d5c3cebc8b2139d4ed30597373729af03d21fc3992a6318",
+            "files": 2342
+          },
+          "canonical": {
+            "schema": "kbd.phase-disposition/v1",
+            "projectId": "a8123ce8-b3e5-4f5f-b3e8-cedfa158ecb5",
+            "runId": "project-20261127T214310Z",
+            "phaseId": "closure-phase",
+            "phaseStatus": "complete",
+            "contractBound": true,
+            "disposition": "CLOSED",
+            "binding": {
+              "contractPath": ".kbd-orchestrator/phases/closure-phase/adopted-contract.json",
+              "contractDigest": "310d3ca52ab097f63ce2e94bc5589ab42fc9da6ee2d9c34bb6358f1299d228ff",
+              "scenarioDigests": {
+                "FULL-1": "b77e7784313204f5f275f81e4b20f99abe592c0b86b9ae0d30d36e76d8861cb5"
+              },
+              "planRevision": 1,
+              "adoptionDecisionId": "contract-adoption-closure-phase-310d3ca5",
+              "bindingRevision": 1
+            },
+            "closure": {
+              "runId": "project-20261127T214310Z",
+              "contractDigest": "310d3ca52ab097f63ce2e94bc5589ab42fc9da6ee2d9c34bb6358f1299d228ff",
+              "evidenceDigest": "9b1636a3ffaaf8203bd425ebdd12e3b0447335ef905c93838602039a73778c37",
+              "disposition": "pass",
+              "scenarios": [
+                {
+                  "id": "FULL-1",
+                  "status": "PASS",
+                  "attempted": "Installed frozen Full distribution",
+                  "observed": "2342 files matched frozen Git blobs; plugin identity prometheus-skill-pack 1.19.0",
+                  "evidence": "f4cb7d57f583e2a90d5c3cebc8b2139d4ed30597373729af03d21fc3992a6318"
+                }
+              ],
+              "budgetConsumption": {
+                "noProgress": 0,
+                "repairAttempts": 0,
+                "timeMinutes": 1,
+                "toolCalls": 10
+              },
+              "evidenceFacts": {
+                "phase": "closure-phase",
+                "projectId": "a8123ce8-b3e5-4f5f-b3e8-cedfa158ecb5",
+                "sourceDigests": {
+                  "src.txt": "7e1aae2757745e6bdae9643795afa8ce40d50edf8ff7365fb0c051f5fde5e10b"
+                },
+                "budgetSource": "Elapsed disposable host setup and commands through adoption"
+              },
+              "closureKey": "7931d3513be546de8add83e4372cc20c42f56218f9f2b2edfd901aade05776b1",
+              "admissionVersion": 2,
+              "recordedAtRevision": 10
+            },
+            "lastRefusal": null,
+            "successor": null,
+            "consumptionHighWater": {
+              "noProgress": 0,
+              "repairAttempts": 0,
+              "timeMinutes": 1,
+              "toolCalls": 10
+            },
+            "awaitingSuccessor": true,
+            "dispatchAllowed": false,
+            "successorAllowed": true
+          },
+          "outcome": "180409a0ed21ff031739e1bf27a59d519e4299d08f24deffc9991a88e44e45cd"
+        },
+        {
+          "full": {
+            "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/evaluator/home/.codex/plugins/cache/full-first/prometheus-skill-pack/1.19.0",
+            "inventorySha256": "f4cb7d57f583e2a90d5c3cebc8b2139d4ed30597373729af03d21fc3992a6318",
+            "files": 2342
+          },
+          "canonical": {
+            "schema": "kbd.phase-disposition/v1",
+            "projectId": "96a2338e-af52-44c7-8a56-afa641940ab3",
+            "runId": "project-20261127T214325Z",
+            "phaseId": "closure-phase",
+            "phaseStatus": "complete",
+            "contractBound": true,
+            "disposition": "CLOSED",
+            "binding": {
+              "contractPath": ".kbd-orchestrator/phases/closure-phase/adopted-contract.json",
+              "contractDigest": "e33f01fc9ab86960725392bce27a64547b7fcdf181bf2fce5df6724a36974e6d",
+              "scenarioDigests": {
+                "FULL-1": "b77e7784313204f5f275f81e4b20f99abe592c0b86b9ae0d30d36e76d8861cb5"
+              },
+              "planRevision": 1,
+              "adoptionDecisionId": "contract-adoption-closure-phase-e33f01fc",
+              "bindingRevision": 1
+            },
+            "closure": {
+              "runId": "project-20261127T214325Z",
+              "contractDigest": "e33f01fc9ab86960725392bce27a64547b7fcdf181bf2fce5df6724a36974e6d",
+              "evidenceDigest": "7079aec2684f9bf3e33295d6849b3d8e87d7a8a3be2c3b793e7a5bf4f6372552",
+              "disposition": "pass",
+              "scenarios": [
+                {
+                  "id": "FULL-1",
+                  "status": "PASS",
+                  "attempted": "Installed frozen Full distribution",
+                  "observed": "2342 files matched frozen Git blobs; plugin identity prometheus-skill-pack 1.19.0",
+                  "evidence": "f4cb7d57f583e2a90d5c3cebc8b2139d4ed30597373729af03d21fc3992a6318"
+                }
+              ],
+              "budgetConsumption": {
+                "noProgress": 0,
+                "repairAttempts": 0,
+                "timeMinutes": 1,
+                "toolCalls": 10
+              },
+              "evidenceFacts": {
+                "phase": "closure-phase",
+                "projectId": "96a2338e-af52-44c7-8a56-afa641940ab3",
+                "sourceDigests": {
+                  "src.txt": "7e1aae2757745e6bdae9643795afa8ce40d50edf8ff7365fb0c051f5fde5e10b"
+                },
+                "budgetSource": "Elapsed disposable host setup and commands through adoption"
+              },
+              "closureKey": "15db1eef3b4dc5f41c3cfcf07881c6c9c3f4d819a76479988fdd581fa301fb27",
+              "admissionVersion": 2,
+              "recordedAtRevision": 10
+            },
+            "lastRefusal": null,
+            "successor": null,
+            "consumptionHighWater": {
+              "noProgress": 0,
+              "repairAttempts": 0,
+              "timeMinutes": 1,
+              "toolCalls": 10
+            },
+            "awaitingSuccessor": true,
+            "dispatchAllowed": false,
+            "successorAllowed": true
+          },
+          "outcome": "e7567ce6f075f625b4233666fb328c2944155e21fbb270678ab428361482a4ae"
+        }
+      ]
+    },
+    "WI-04": {
+      "verdict": "PASS",
+      "evidence": {
+        "canonical": {
+          "schema": "kbd.phase-disposition/v1",
+          "projectId": "d8e50db2-3f2b-4b31-b438-a3932d9f168f",
+          "runId": "project-20261127T214408Z",
+          "phaseId": "closure-phase",
+          "phaseStatus": "complete",
+          "contractBound": true,
+          "disposition": "CLOSED",
+          "binding": {
+            "contractPath": ".kbd-orchestrator/phases/closure-phase/adopted-contract.json",
+            "contractDigest": "18032dbbe0c11ee33584f7334aa71271f55629ac5ec8b9534ae793c5ba645193",
+            "scenarioDigests": {
+              "FULL-1": "b77e7784313204f5f275f81e4b20f99abe592c0b86b9ae0d30d36e76d8861cb5"
+            },
+            "planRevision": 1,
+            "adoptionDecisionId": "contract-adoption-closure-phase-18032dbb",
+            "bindingRevision": 1
+          },
+          "closure": {
+            "runId": "project-20261127T214408Z",
+            "contractDigest": "18032dbbe0c11ee33584f7334aa71271f55629ac5ec8b9534ae793c5ba645193",
+            "evidenceDigest": "a1042d81372eec570b105c15e5dcea67cc33b3b149e24279549a6ddd16545865",
+            "disposition": "pass",
+            "scenarios": [
+              {
+                "id": "FULL-1",
+                "status": "PASS",
+                "attempted": "Installed frozen Full distribution",
+                "observed": "2342 files matched frozen Git blobs; plugin identity prometheus-skill-pack 1.19.0",
+                "evidence": "f4cb7d57f583e2a90d5c3cebc8b2139d4ed30597373729af03d21fc3992a6318"
+              }
+            ],
+            "budgetConsumption": {
+              "noProgress": 0,
+              "repairAttempts": 0,
+              "timeMinutes": 1,
+              "toolCalls": 10
+            },
+            "evidenceFacts": {
+              "phase": "closure-phase",
+              "projectId": "d8e50db2-3f2b-4b31-b438-a3932d9f168f",
+              "sourceDigests": {
+                "src.txt": "7e1aae2757745e6bdae9643795afa8ce40d50edf8ff7365fb0c051f5fde5e10b"
+              },
+              "budgetSource": "Elapsed disposable host setup and commands through adoption"
+            },
+            "closureKey": "591a830cb52bdfa3015b358898b8ebb5b9b864df9f6e26ea3b76c8e6a07ef943",
+            "admissionVersion": 2,
+            "recordedAtRevision": 10
+          },
+          "lastRefusal": null,
+          "successor": null,
+          "consumptionHighWater": {
+            "noProgress": 0,
+            "repairAttempts": 0,
+            "timeMinutes": 1,
+            "toolCalls": 10
+          },
+          "awaitingSuccessor": true,
+          "dispatchAllowed": false,
+          "successorAllowed": true
+        },
+        "missed": {
+          "schema": "kbd.phase-disposition/v1",
+          "projectId": "2c1271a3-a661-40d5-9917-cc45c2c28129",
+          "runId": "project-20261127T214438Z",
+          "phaseId": "closure-phase",
+          "phaseStatus": "complete",
+          "contractBound": true,
+          "disposition": "CLOSED",
+          "binding": {
+            "contractPath": ".kbd-orchestrator/phases/closure-phase/adopted-contract.json",
+            "contractDigest": "b7f48579ffd7a09945e207223a74ade9036d7e37b0af01983d999f74a9e0a380",
+            "scenarioDigests": {
+              "FULL-1": "b77e7784313204f5f275f81e4b20f99abe592c0b86b9ae0d30d36e76d8861cb5"
+            },
+            "planRevision": 1,
+            "adoptionDecisionId": "contract-adoption-closure-phase-b7f48579",
+            "bindingRevision": 1
+          },
+          "closure": {
+            "runId": "project-20261127T214438Z",
+            "contractDigest": "b7f48579ffd7a09945e207223a74ade9036d7e37b0af01983d999f74a9e0a380",
+            "evidenceDigest": "5e84d77d33daa033c178c7b64134cb460a68a8e03b36f7355f500ca16a3f7f15",
+            "disposition": "pass",
+            "scenarios": [
+              {
+                "id": "FULL-1",
+                "status": "PASS",
+                "attempted": "Installed frozen Full distribution",
+                "observed": "2342 files matched frozen Git blobs; plugin identity prometheus-skill-pack 1.19.0",
+                "evidence": "f4cb7d57f583e2a90d5c3cebc8b2139d4ed30597373729af03d21fc3992a6318"
+              }
+            ],
+            "budgetConsumption": {
+              "noProgress": 0,
+              "repairAttempts": 0,
+              "timeMinutes": 1,
+              "toolCalls": 10
+            },
+            "evidenceFacts": {
+              "phase": "closure-phase",
+              "projectId": "2c1271a3-a661-40d5-9917-cc45c2c28129",
+              "sourceDigests": {
+                "src.txt": "7e1aae2757745e6bdae9643795afa8ce40d50edf8ff7365fb0c051f5fde5e10b"
+              },
+              "budgetSource": "Elapsed disposable host setup and commands through adoption"
+            },
+            "closureKey": "69f6dd2d5f406397ea93fac0b06ef453eeb62ec09009c830f2ae93882a8f4fb9",
+            "admissionVersion": 2,
+            "recordedAtRevision": 10
+          },
+          "lastRefusal": null,
+          "successor": null,
+          "consumptionHighWater": {
+            "noProgress": 0,
+            "repairAttempts": 0,
+            "timeMinutes": 1,
+            "toolCalls": 10
+          },
+          "awaitingSuccessor": true,
+          "dispatchAllowed": false,
+          "successorAllowed": true
+        },
+        "missedOutcome": "1112f77457f9ebb8eb6fd2024b570d8e846c036d8f6d48d893d0dca5b5536f87",
+        "snapshots": [
+          [
+            {
+              "digest": "935755767dec0a7c5aa0f886e8655afea6ca31d5cde286e4faf346c4ddd680da",
+              "status": "open",
+              "evidenceId": "90901dd5c300e5442145430da11a892604f7faf627f766e8ee7c245731d2c954"
+            }
+          ],
+          [
+            {
+              "digest": "935755767dec0a7c5aa0f886e8655afea6ca31d5cde286e4faf346c4ddd680da",
+              "status": "open",
+              "evidenceId": "90901dd5c300e5442145430da11a892604f7faf627f766e8ee7c245731d2c954"
+            }
+          ],
+          [
+            {
+              "digest": "935755767dec0a7c5aa0f886e8655afea6ca31d5cde286e4faf346c4ddd680da",
+              "status": "open",
+              "evidenceId": "90901dd5c300e5442145430da11a892604f7faf627f766e8ee7c245731d2c954"
+            },
+            {
+              "digest": "f134c33b6c4d19875d00696ae3d96fa46e8300fe473b36875e84383177ee1f8b",
+              "status": "verified",
+              "evidenceId": "a8a74a66174057a7e5a11ea72d540ec2763ade0ea5dec3a5c22fe65bfb00ccb2"
+            }
+          ],
+          [
+            {
+              "digest": "935755767dec0a7c5aa0f886e8655afea6ca31d5cde286e4faf346c4ddd680da",
+              "status": "open",
+              "evidenceId": "90901dd5c300e5442145430da11a892604f7faf627f766e8ee7c245731d2c954"
+            },
+            {
+              "digest": "f134c33b6c4d19875d00696ae3d96fa46e8300fe473b36875e84383177ee1f8b",
+              "status": "verified",
+              "evidenceId": "a8a74a66174057a7e5a11ea72d540ec2763ade0ea5dec3a5c22fe65bfb00ccb2"
+            }
+          ]
+        ]
+      }
+    },
+    "WI-05": {
+      "verdict": "PASS",
+      "evidence": {
+        "canonical": {
+          "schema": "kbd.phase-disposition/v1",
+          "projectId": "85712f0f-a20f-429e-b61b-550559be88cc",
+          "runId": "project-20261127T214457Z",
+          "phaseId": "closure-phase",
+          "phaseStatus": "complete",
+          "contractBound": true,
+          "disposition": "CLOSED",
+          "binding": {
+            "contractPath": ".kbd-orchestrator/phases/closure-phase/adopted-contract.json",
+            "contractDigest": "c68139ecc665f6d4a4c99c2415c9edf2898fd14314605771862ca4baa390e913",
+            "scenarioDigests": {
+              "FULL-1": "b77e7784313204f5f275f81e4b20f99abe592c0b86b9ae0d30d36e76d8861cb5"
+            },
+            "planRevision": 1,
+            "adoptionDecisionId": "contract-adoption-closure-phase-c68139ec",
+            "bindingRevision": 1
+          },
+          "closure": {
+            "runId": "project-20261127T214457Z",
+            "contractDigest": "c68139ecc665f6d4a4c99c2415c9edf2898fd14314605771862ca4baa390e913",
+            "evidenceDigest": "cd7db1fe2ab574b377b0320c508402074c41df88ee61b930d671575d4a03f854",
+            "disposition": "pass",
+            "scenarios": [
+              {
+                "id": "FULL-1",
+                "status": "PASS",
+                "attempted": "Installed frozen Full distribution",
+                "observed": "2342 files matched frozen Git blobs; plugin identity prometheus-skill-pack 1.19.0",
+                "evidence": "f4cb7d57f583e2a90d5c3cebc8b2139d4ed30597373729af03d21fc3992a6318"
+              }
+            ],
+            "budgetConsumption": {
+              "noProgress": 0,
+              "repairAttempts": 0,
+              "timeMinutes": 1,
+              "toolCalls": 10
+            },
+            "evidenceFacts": {
+              "phase": "closure-phase",
+              "projectId": "85712f0f-a20f-429e-b61b-550559be88cc",
+              "sourceDigests": {
+                "src.txt": "7e1aae2757745e6bdae9643795afa8ce40d50edf8ff7365fb0c051f5fde5e10b"
+              },
+              "budgetSource": "Elapsed disposable host setup and commands through adoption"
+            },
+            "closureKey": "a205b39b0f7cfb24663b1bf5d63febe3477540f967528e3b0dac7f3b8a74a9a0",
+            "admissionVersion": 2,
+            "recordedAtRevision": 10
+          },
+          "lastRefusal": null,
+          "successor": null,
+          "consumptionHighWater": {
+            "noProgress": 0,
+            "repairAttempts": 0,
+            "timeMinutes": 1,
+            "toolCalls": 10
+          },
+          "awaitingSuccessor": true,
+          "dispatchAllowed": false,
+          "successorAllowed": true
+        },
+        "invalidSnapshots": [
+          [
+            {
+              "digest": "0797083c6457887f437118f9498e255573c35bf5bea30552c93fbc2eccc90468",
+              "status": "open",
+              "evidenceId": "fb73a200feadd81ab9d59082e74b6d79902b6b897bf6f6f8df7938f7ede1550f"
+            }
+          ],
+          [
+            {
+              "digest": "0797083c6457887f437118f9498e255573c35bf5bea30552c93fbc2eccc90468",
+              "status": "open",
+              "evidenceId": "fb73a200feadd81ab9d59082e74b6d79902b6b897bf6f6f8df7938f7ede1550f"
+            }
+          ]
+        ],
+        "negativeOutcomes": [
+          "0797083c6457887f437118f9498e255573c35bf5bea30552c93fbc2eccc90468",
+          "fc50189fd28dba6de8c212c9422f3c8e1cd32a576ff92b15baad5c22f45b6e5f"
+        ],
+        "exit": {
+          "schema": "kbd.phase-disposition/v1",
+          "projectId": "5a49d1d5-4eca-4292-b5b5-bb79da3d4deb",
+          "runId": "project-20261127T214531Z",
+          "phaseId": "closure-phase",
+          "phaseStatus": "complete",
+          "contractBound": true,
+          "disposition": "CLOSED_UNMET",
+          "binding": {
+            "contractPath": ".kbd-orchestrator/phases/closure-phase/adopted-contract.json",
+            "contractDigest": "9e8be8e339270200fb58dbdb1d42f8c18973b9df3e14d5f0be7068096c827f64",
+            "scenarioDigests": {
+              "FULL-1": "b77e7784313204f5f275f81e4b20f99abe592c0b86b9ae0d30d36e76d8861cb5"
+            },
+            "planRevision": 1,
+            "adoptionDecisionId": "contract-adoption-closure-phase-9e8be8e3",
+            "bindingRevision": 1
+          },
+          "closure": {
+            "runId": "project-20261127T214531Z",
+            "contractDigest": "9e8be8e339270200fb58dbdb1d42f8c18973b9df3e14d5f0be7068096c827f64",
+            "evidenceDigest": "c7b7c630352d52d3675532409add3f35cf8172ced57635ded759a2f490e13ca6",
+            "disposition": "unmet",
+            "reasonCode": "operator-decided-exit",
+            "scenarios": [],
+            "budgetConsumption": {},
+            "closureKey": "d106e3ad39d1b263cd1a51c585544985a813b03a370a92a380a685474355140a",
+            "admissionVersion": 2,
+            "operatorExit": {
+              "schemaVersion": "1",
+              "kind": "kbd.scope-authority",
+              "namespace": "prometheus-kbd-scope-amendment",
+              "action": "supersede-exit",
+              "projectId": "5a49d1d5-4eca-4292-b5b5-bb79da3d4deb",
+              "runId": "project-20261127T214531Z",
+              "phaseId": "closure-phase",
+              "boundContractDigest": "9e8be8e339270200fb58dbdb1d42f8c18973b9df3e14d5f0be7068096c827f64",
+              "operatorDecision": {
+                "reference": "synthetic-withdraw-full-1",
+                "text": "Withdraw the unexercised FULL-1 scope to future-fixture; no delivered success claimed."
+              },
+              "exercised": [],
+              "withdrawn": [
+                {
+                  "id": "FULL-1",
+                  "kind": "scenario",
+                  "destination": "future-fixture"
+                },
+                {
+                  "id": "FULL-1",
+                  "kind": "scope",
+                  "destination": "future-fixture"
+                }
+              ],
+              "budgetAccounting": {
+                "class": "unmetered"
+              },
+              "limits": [
+                "The original Full scenario was not exercised in this exit fixture."
+              ],
+              "reason": "Synthetic closure retains explicit unmet and withdrawn scope.",
+              "approver": "operator@kbd.test",
+              "timestamp": "2026-11-27T21:45:48Z",
+              "nonce": "3b26a4c21fd72b1c738f68b23158ab4b"
+            },
+            "exitAuthority": {
+              "manifestRaw": "{\"action\":\"supersede-exit\",\"approver\":\"operator@kbd.test\",\"boundContractDigest\":\"9e8be8e339270200fb58dbdb1d42f8c18973b9df3e14d5f0be7068096c827f64\",\"budgetAccounting\":{\"class\":\"unmetered\"},\"exercised\":[],\"kind\":\"kbd.scope-authority\",\"limits\":[\"The original Full scenario was not exercised in this exit fixture.\"],\"namespace\":\"prometheus-kbd-scope-amendment\",\"nonce\":\"3b26a4c21fd72b1c738f68b23158ab4b\",\"operatorDecision\":{\"reference\":\"synthetic-withdraw-full-1\",\"text\":\"Withdraw the unexercised FULL-1 scope to future-fixture; no delivered success claimed.\"},\"phaseId\":\"closure-phase\",\"projectId\":\"5a49d1d5-4eca-4292-b5b5-bb79da3d4deb\",\"reason\":\"Synthetic closure retains explicit unmet and withdrawn scope.\",\"runId\":\"project-20261127T214531Z\",\"schemaVersion\":\"1\",\"timestamp\":\"2026-11-27T21:45:48Z\",\"withdrawn\":[{\"destination\":\"future-fixture\",\"id\":\"FULL-1\",\"kind\":\"scenario\"},{\"destination\":\"future-fixture\",\"id\":\"FULL-1\",\"kind\":\"scope\"}]}",
+              "manifestSha256": "c7b7c630352d52d3675532409add3f35cf8172ced57635ded759a2f490e13ca6",
+              "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgExEx2Lr+j9it7Lq5qS9N/9A+dA\nt4blisF29OYae1wqwAAAAecHJvbWV0aGV1cy1rYmQtc2NvcGUtYW1lbmRtZW50AAAAAAAA\nAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQNbxkNYCVi258AMN2uifaotnhtx2RU\n9hJ/O9e2RNw6fHzDcybakw8tIYsoFF/2cR0CAks+uFxKU2LgpfJsA6Fgo=\n-----END SSH SIGNATURE-----\n",
+              "approver": "operator@kbd.test",
+              "namespace": "prometheus-kbd-scope-amendment",
+              "allowedSignersSha256": "593b58295bb1ee8d8448d2c9f957940296eee825756dc4c9a470a2ae29c3e0c8"
+            },
+            "recordedAtRevision": 11
+          },
+          "lastRefusal": null,
+          "successor": null,
+          "consumptionHighWater": {},
+          "awaitingSuccessor": true,
+          "dispatchAllowed": false,
+          "successorAllowed": true
+        },
+        "exitGaps": [
+          "Submitted reconciliation is incomplete",
+          "Independent signed boundary observation missing",
+          "Required scene lacks applicable independent passing observations",
+          "Host disposition: unmet",
+          "Withdrawn scenario FULL-1 to future-fixture",
+          "Withdrawn scope FULL-1 to future-fixture",
+          "Operator exit limit: The original Full scenario was not exercised in this exit fixture."
+        ]
+      }
+    }
+  },
+  "throughline": "ab9fe746ea3978b4a98532d225c95aab978469a9",
+  "host": "000ffebe1470a6aba3b069d146f80c844b1e4beb",
+  "limits": "Local synthetic fixture evidence only."
+}

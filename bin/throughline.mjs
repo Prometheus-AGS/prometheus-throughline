@@ -4,6 +4,9 @@ import { fileURLToPath } from 'node:url';
 
 const routes = new Map([
   ['lifecycle', '../skills/storyteller/scripts/lifecycle.mjs'],
+  ['host-finalize', '../skills/storyteller/scripts/host-finalize.mjs'],
+  ['kbd-reconcile', '../skills/storyteller/scripts/kbd-intake.mjs'],
+  ['workflow-intake', '../skills/storyteller/scripts/workflow-intake.mjs'],
   ['wiring', '../skills/project-wiring/scripts/wiring.mjs'],
 ]);
 
@@ -23,6 +26,9 @@ if (routes.has(command)) {
     '  prototype BEFORE SCENE_ID',
     '  reconcile BEFORE AFTER',
     '  lifecycle WORKSPACE COMMAND [arguments]',
+    '  workflow-intake PROJECT SOURCE REQUEST.json [VERIFIER-PUBLIC.pem]',
+    '  host-finalize PROJECT openspec|speckit SELECTION.json HOST-METADATA [--verifier PUBLIC.pem] [--manual-evidence | --after-implement FEATURE-ID]',
+    '  kbd-reconcile --project-root ROOT --phase-id PHASE --closure-key KEY',
     '  wiring COMMAND [arguments]',
     '',
   ].join('\n'));

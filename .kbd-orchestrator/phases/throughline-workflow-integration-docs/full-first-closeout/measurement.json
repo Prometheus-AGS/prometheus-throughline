@@ -1,0 +1,107 @@
+{
+  "admissionSha256": "cd0a7862918a5d5d68857ab849552ea20190e3dd2ae8c9e322ee72f23e8f1430",
+  "throughline": "ab9fe746ea3978b4a98532d225c95aab978469a9",
+  "host": "000ffebe1470a6aba3b069d146f80c844b1e4beb",
+  "standalone": {
+    "projectA": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/project-A",
+    "projectB": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/project-B",
+    "storyA": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/project-A/story",
+    "storyB": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/project-B/story",
+    "originDigest": "413d1a5172c2055dfccd3db00af7e990d8e13700ce19dcd2a3562c9efc478f92",
+    "outcomeDigest": "ecf44682e8d6b163c3e22b284d8086c8d931f345554ca5bc91c8fd2cdb361d13",
+    "reflectionDigest": "9bcf9a4814cf52613a73ddd17d3806249ec455fc9b12073d1351cbaea26cbfa5",
+    "packPath": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/throughline.pack.json"
+  },
+  "kbd": {
+    "projectC": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/kbd-only-C/project",
+    "phaseId": "closure-phase",
+    "closureKey": "69825c74b775b6c46a33494f683f0074fc29c2368a1ecbaef6cae86105a9099d",
+    "disposition": "CLOSED"
+  },
+  "full": {
+    "results": {
+      "WI-03": {
+        "verdict": "PASS",
+        "evidence": "Independent observation pending final signature; see per-project command captures and canonical ledger."
+      },
+      "WI-04": {
+        "verdict": "PASS",
+        "evidence": "Independent observation pending final signature; see per-project command captures and canonical ledger."
+      },
+      "WI-05": {
+        "verdict": "PASS",
+        "evidence": "Independent observation pending final signature; see per-project command captures and canonical ledger."
+      }
+    },
+    "rows": [
+      {
+        "label": "direct",
+        "project": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/direct/project",
+        "story": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/direct/project/story",
+        "home": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/direct/home",
+        "dataDir": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/direct/data",
+        "phaseId": "closure-phase",
+        "closureKey": "7931d3513be546de8add83e4372cc20c42f56218f9f2b2edfd901aade05776b1",
+        "originDigest": "413d1a5172c2055dfccd3db00af7e990d8e13700ce19dcd2a3562c9efc478f92",
+        "fullRoot": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/direct/home/.codex/plugins/cache/full-first/prometheus-skill-pack/1.19.0"
+      },
+      {
+        "label": "evaluator",
+        "project": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/evaluator/project",
+        "story": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/evaluator/project/story",
+        "home": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/evaluator/home",
+        "dataDir": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/evaluator/data",
+        "phaseId": "closure-phase",
+        "closureKey": "15db1eef3b4dc5f41c3cfcf07881c6c9c3f4d819a76479988fdd581fa301fb27",
+        "originDigest": "413d1a5172c2055dfccd3db00af7e990d8e13700ce19dcd2a3562c9efc478f92",
+        "fullRoot": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/evaluator/home/.codex/plugins/cache/full-first/prometheus-skill-pack/1.19.0"
+      },
+      {
+        "label": "replay",
+        "project": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/replay/project",
+        "story": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/replay/project/story",
+        "home": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/replay/home",
+        "dataDir": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/replay/data",
+        "phaseId": "closure-phase",
+        "closureKey": "591a830cb52bdfa3015b358898b8ebb5b9b864df9f6e26ea3b76c8e6a07ef943",
+        "originDigest": "413d1a5172c2055dfccd3db00af7e990d8e13700ce19dcd2a3562c9efc478f92",
+        "fullRoot": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/replay/home/.codex/plugins/cache/full-first/prometheus-skill-pack/1.19.0"
+      },
+      {
+        "label": "negative",
+        "project": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/negative/project",
+        "story": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/negative/project/story",
+        "home": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/negative/home",
+        "dataDir": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/negative/data",
+        "phaseId": "closure-phase",
+        "closureKey": "a205b39b0f7cfb24663b1bf5d63febe3477540f967528e3b0dac7f3b8a74a9a0",
+        "originDigest": "73f3d80083cd9dae1a54239febe9d82a0f0f09ebb33ad00dc79fc4afc8f2b38e",
+        "fullRoot": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/negative/home/.codex/plugins/cache/full-first/prometheus-skill-pack/1.19.0"
+      }
+    ],
+    "extraRows": [
+      {
+        "label": "missed",
+        "project": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/missed/project",
+        "story": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/missed/project/story",
+        "home": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/missed/home",
+        "dataDir": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/missed/data",
+        "phaseId": "closure-phase",
+        "closureKey": "69f6dd2d5f406397ea93fac0b06ef453eeb62ec09009c830f2ae93882a8f4fb9",
+        "originDigest": "413d1a5172c2055dfccd3db00af7e990d8e13700ce19dcd2a3562c9efc478f92",
+        "fullRoot": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/missed/home/.codex/plugins/cache/full-first/prometheus-skill-pack/1.19.0"
+      },
+      {
+        "label": "unmet",
+        "project": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/unmet/project",
+        "story": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/unmet/project/story",
+        "home": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/unmet/home",
+        "dataDir": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/unmet/data",
+        "phaseId": "closure-phase",
+        "closureKey": "d106e3ad39d1b263cd1a51c585544985a813b03a370a92a380a685474355140a",
+        "originDigest": "413d1a5172c2055dfccd3db00af7e990d8e13700ce19dcd2a3562c9efc478f92",
+        "fullRoot": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence/work/unmet/home/.codex/plugins/cache/full-first/prometheus-skill-pack/1.19.0"
+      }
+    ]
+  }
+}

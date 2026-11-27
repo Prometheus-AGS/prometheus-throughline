@@ -1,0 +1,22 @@
+schema_version: "1.0"
+extension:
+  id: throughline
+  name: Throughline Outcome Story
+  version: "1.0.0"
+  description: Reconcile the selected feature with a reviewed Origin Story after implementation.
+  category: integration
+  effect: read-write
+  author: Prometheus AGS
+  repository: https://github.com/Prometheus-AGS/prometheus-throughline
+requires:
+  speckit_version: "==1.4.5"
+provides:
+  commands:
+    - name: speckit.throughline.finalize
+      file: commands/finalize.md
+      description: Run the installed local Throughline adapter for the selected feature.
+hooks:
+  after_implement:
+    command: speckit.throughline.finalize
+    optional: false
+    description: Reconcile this feature against its explicitly selected Origin and evidence.

@@ -4,6 +4,8 @@ Start here if you know the job that needs to get better but not how to specify i
 Throughline gives the user a story they can correct, the builder a result to
 prove, and the reviewer evidence of what shipped. It does not grant approval.
 
+For the current standalone and Full-first milestone, use the [KBD close intake and recovery guide](../skills/storyteller/references/kbd-intake.md). It describes project registration, evidence binding and duplicate delivery. Standalone use and Full 1.19.0 pairing passed all four local macOS qualification scenarios on candidate `ab9fe746ea39`. Mini and Pages are follow-on work. OpenSpec and Spec Kit are parked.
+
 | Document | Purpose |
 | --- | --- |
 | [Origin Story terminology](product/origin-story-terminology.md) | Preferred naming, standalone packaging and compatibility boundaries |
@@ -19,6 +21,10 @@ prove, and the reviewer evidence of what shipped. It does not grant approval.
 Use the UAR settings journey to establish the first outcome. PatientGPT is the
 next synthetic workflow and the primary candidate for a separately approved
 value pilot. Do not treat either example as a report about a live customer.
+
+## Workflow integration guides
+
+The [KnowMe Docusaurus source](../website/) contains the theory, architecture and walkthroughs for standalone, KBD, OpenSpec and Spec Kit projects. The [Pages operator guide](engineering/github-pages.md) covers building a review artifact and approving its exact bytes for public deployment. The integration phase tracks source authoring separately from installed and live-site verification.
 
 ## Current scope and authority
 
