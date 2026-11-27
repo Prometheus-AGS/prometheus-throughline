@@ -1,0 +1,4882 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "schemaVersion": {
+   "const": 1
+  },
+  "entries": {
+   "type": "array",
+   "maxItems": 64,
+   "items": {
+    "oneOf": [
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "origin.loaded"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         },
+         "labels": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 160
+          }
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "origin.loaded"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "origin.loaded"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "origin.review-ready"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         },
+         "labels": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 160
+          }
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "origin.review-ready"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "origin.review-ready"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "brief.prepared"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "wordingGuidance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         },
+         "format": {
+          "type": "string",
+          "enum": [
+           "plain",
+           "markdown",
+           "outline"
+          ]
+         },
+         "supplementalNotes": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 160
+          }
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "brief.prepared"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "brief.prepared"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "prompt.prepared"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "wordingGuidance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         },
+         "format": {
+          "type": "string",
+          "enum": [
+           "plain",
+           "markdown",
+           "outline"
+          ]
+         },
+         "supplementalNotes": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 160
+          }
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "prompt.prepared"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "prompt.prepared"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "prototype.generated"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         },
+         "labels": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 160
+          }
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "prototype.generated"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "prototype.generated"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "prototype.imported"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         },
+         "labels": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 160
+          }
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "prototype.imported"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "prototype.imported"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "prototype.reviewed"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         },
+         "labels": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 160
+          }
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "prototype.reviewed"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "prototype.reviewed"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "action"
+       },
+       "handler": {
+        "const": "review-export"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "record"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "prototype.reviewed"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "feedback.accepted"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "groupLabels": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 160
+          }
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "feedback.accepted"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "feedback.accepted"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "iteration.completed"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "groupLabels": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 160
+          }
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "iteration.completed"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "iteration.completed"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "adoption.packet-prepared"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "layout": {
+          "type": "string",
+          "enum": [
+           "summary",
+           "table",
+           "detailed"
+          ]
+         },
+         "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "adoption.packet-prepared"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "adoption.packet-prepared"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "adoption.decision-recorded"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "layout": {
+          "type": "string",
+          "enum": [
+           "summary",
+           "table",
+           "detailed"
+          ]
+         },
+         "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "adoption.decision-recorded"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "adoption.decision-recorded"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "evidence.received"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "labels": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 160
+          }
+         },
+         "layout": {
+          "type": "string",
+          "enum": [
+           "summary",
+           "table",
+           "detailed"
+          ]
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "evidence.received"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "evidence.received"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "evidence.reconciled"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "labels": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 160
+          }
+         },
+         "layout": {
+          "type": "string",
+          "enum": [
+           "summary",
+           "table",
+           "detailed"
+          ]
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "evidence.reconciled"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "evidence.reconciled"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "outcome.drafted"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "style": {
+          "type": "string",
+          "enum": [
+           "plain",
+           "concise",
+           "narrative"
+          ]
+         },
+         "layout": {
+          "type": "string",
+          "enum": [
+           "summary",
+           "table",
+           "detailed"
+          ]
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "outcome.drafted"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "outcome.drafted"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "outcome.finalized"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "style": {
+          "type": "string",
+          "enum": [
+           "plain",
+           "concise",
+           "narrative"
+          ]
+         },
+         "layout": {
+          "type": "string",
+          "enum": [
+           "summary",
+           "table",
+           "detailed"
+          ]
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "outcome.finalized"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "outcome.finalized"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "reflection.prepared"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "sectionOrder": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "enum": [
+            "observations",
+            "limits",
+            "follow-ups"
+           ]
+          },
+          "uniqueItems": true,
+          "minItems": 3,
+          "maxItems": 3
+         },
+         "labels": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 160
+          }
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "reflection.prepared"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "reflection.prepared"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "reflection.finalized"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "filter"
+       },
+       "handler": {
+        "const": "render"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "sectionOrder": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "enum": [
+            "observations",
+            "limits",
+            "follow-ups"
+           ]
+          },
+          "uniqueItems": true,
+          "minItems": 3,
+          "maxItems": 3
+         },
+         "labels": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 160
+          }
+         }
+        },
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "reflection.finalized"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "const": "validator"
+       },
+       "handler": {
+        "const": "review-gate"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "continue",
+           "block",
+           "request-revision"
+          ]
+         },
+         "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         }
+        },
+        "required": [
+         "decision",
+         "message"
+        ]
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "const": "block"
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "point": {
+        "const": "reflection.finalized"
+       },
+       "contractVersion": {
+        "const": 1
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "filter",
+         "validator",
+         "action"
+        ]
+       },
+       "handler": {
+        "const": "pinned-js"
+       },
+       "handlerVersion": {
+        "const": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "sha256": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "order": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "limits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "milliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "outputBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+         }
+        },
+        "required": [
+         "milliseconds",
+         "outputBytes"
+        ]
+       },
+       "failure": {
+        "type": "string",
+        "enum": [
+         "block",
+         "record"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "point",
+       "contractVersion",
+       "kind",
+       "handler",
+       "handlerVersion",
+       "source",
+       "sha256",
+       "options",
+       "order",
+       "limits",
+       "failure"
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+       },
+       "override": {
+        "const": true
+       },
+       "disabled": {
+        "type": "boolean"
+       },
+       "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         },
+         "labels": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 160
+          }
+         },
+         "wordingGuidance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         },
+         "format": {
+          "type": "string",
+          "enum": [
+           "plain",
+           "markdown",
+           "outline"
+          ]
+         },
+         "supplementalNotes": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 160
+          }
+         },
+         "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         },
+         "groupLabels": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 160
+          }
+         },
+         "layout": {
+          "type": "string",
+          "enum": [
+           "summary",
+           "table",
+           "detailed"
+          ]
+         },
+         "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+         },
+         "style": {
+          "type": "string",
+          "enum": [
+           "plain",
+           "concise",
+           "narrative"
+          ]
+         },
+         "sectionOrder": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "enum": [
+            "observations",
+            "limits",
+            "follow-ups"
+           ]
+          },
+          "uniqueItems": true,
+          "minItems": 3,
+          "maxItems": 3
+         }
+        },
+        "required": []
+       }
+      },
+      "required": [
+       "id",
+       "override"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "required": [
+  "schemaVersion",
+  "entries"
+ ],
+ "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

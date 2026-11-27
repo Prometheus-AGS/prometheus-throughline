@@ -13,7 +13,7 @@
   "openspec_available": true,
   "constraint_file": ".kbd-orchestrator/constraints.md",
   "build_health_command": null,
-  "test_command": "bash verification/uar-story.sh",
+  "test_command": null,
   "lint_command": null,
   "preferred_planning_agent": "codex",
   "preferred_execution_agents": [

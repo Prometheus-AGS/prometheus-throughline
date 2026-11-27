@@ -6,6 +6,7 @@ prove, and the reviewer evidence of what shipped. It does not grant approval.
 
 | Document | Purpose |
 | --- | --- |
+| [Origin Story terminology](product/origin-story-terminology.md) | Preferred naming, standalone packaging and compatibility boundaries |
 | [Whitepaper](throughline-whitepaper.md) | Why Throughline exists, architecture and the UAR and PatientGPT pilots |
 | [Published Throughline paper](https://ipfs.prometheusags.ai/ipfs/bafybeiasggkg4aadclhl4fmi64sygrgjvxicaw3cynjnxf6lehhmabfdky/index.html) | Illustrated public edition and example interfaces |
 | [Implementation plan](implementation-plan.md) | Order of delivery and boundaries |
@@ -13,8 +14,28 @@ prove, and the reviewer evidence of what shipped. It does not grant approval.
 | [Guided discovery](storyteller/guided-discovery.md) | Interview, correction, review, and resumption |
 | [Agent, skills and tools](engineering/agent-and-tools.md) | Local and UAR contracts, adoption and execution boundaries |
 | [Bootstrap and skill sourcing](engineering/bootstrap.md) | Reproducible harness setup and needed versus deferred skills |
-| [Before / After templates](../templates/) and [schemas](../schemas/) | Canonical working artifacts; do not maintain duplicate copies |
+| [Origin Story / Outcome Story templates](../skills/storyteller/templates/) and [schemas](../skills/storyteller/schemas/) | Canonical working artifacts; do not maintain duplicate copies |
 
 Use the UAR settings journey to establish the first outcome. PatientGPT is the
 next synthetic workflow and the primary candidate for a separately approved
 value pilot. Do not treat either example as a report about a live customer.
+
+## Current scope and authority
+
+Current owner direction: complete all specified standalone skills and local Node
+CLIs; no services. Local extension/wiring support is included. Remote provider
+clients, hosting and deployment return next phase. Windows execution is deferred.
+The [implementation plan](implementation-plan.md) records this clarification.
+
+Read the [standalone Target Outcome](product/phase-one.md#standalone-completion-target-outcome)
+and [implementation plan](implementation-plan.md) for the expanded proposed
+journey. [Whitepaper section 9](throughline-whitepaper.md#9-normative-extension-contract-v1-proposed)
+is the single normative proposed extension contract; other documents reference
+it. The [project-wiring skill](../skills/project-wiring/SKILL.md) covers no-code,
+scope-first setup. Existing source, proposed capability, installed use, admitted
+qualification and release are separate states. Signed KBD authority is unchanged.
+
+[Whitepaper section 10](throughline-whitepaper.md#10-normative-control-plane-client-contract-v1-proposed)
+is the single proposed provider-client contract. It separates Throughline's
+schema/client ownership from KnowCraft's server and keeps provider none local.
+Phase 2 language-neutral clients are deferred; Phase 1 remains JavaScript/Node.

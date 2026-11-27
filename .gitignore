@@ -27,3 +27,7 @@ tmp/
 .agent-team/recovery/
 .kbd-orchestrator/**/hooks.log.jsonl*
 .kbd-orchestrator/**/hooks-status.json
+
+# Project-local Storyteller copies; generated explicitly from skills/storyteller/.
+/.agents/skills/storyteller/
+/.claude/skills/storyteller/

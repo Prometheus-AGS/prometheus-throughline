@@ -1,0 +1,15 @@
+{
+  "release": "0.1.0",
+  "candidate": "e6a3e838a53d651f253691de97176fa69d23083f",
+  "kbdClosureRevision": 55,
+  "amendmentsAfterInitialBinding": 7,
+  "b4": {"pass": 0, "fail": 1, "blocked": 1, "notExercised": 2},
+  "b5": {"pass": 4, "fail": 0, "blocked": 0, "notExercised": 0},
+  "repairs": {"used": 1, "allowed": 1},
+  "contractCausedBlocks": null,
+  "postClosureDefects": null,
+  "staticReviewSeverityCounts": null,
+  "unmeasuredFields": "The retained closure report does not quantify these metrics.",
+  "windows": "NOT_EXERCISED",
+  "services": "deferred"
+}

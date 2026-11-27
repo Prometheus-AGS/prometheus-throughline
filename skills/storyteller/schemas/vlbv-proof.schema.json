@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Throughline local VLBV observation",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "throughline.vlbv.observation"
+    },
+    "boundary": {
+      "enum": [
+        "B4",
+        "B5"
+      ]
+    },
+    "admissionRef": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192
+    },
+    "observer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192
+    },
+    "observedAt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192
+    },
+    "originDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "targetRecord": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "decisionRecord": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "afterDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "build": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192
+    },
+    "runRef": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sceneId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "scenarioId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "artifactSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "evidenceId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "result": {
+            "enum": [
+              "passed",
+              "failed",
+              "inconclusive"
+            ]
+          }
+        },
+        "required": [
+          "sceneId",
+          "scenarioId",
+          "artifactSha256",
+          "evidenceId",
+          "observation",
+          "result"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 256
+    },
+    "impact": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "measureId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "result": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          }
+        },
+        "required": [
+          "measureId",
+          "result",
+          "evidenceRef"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 256
+    }
+  },
+  "required": [
+    "version",
+    "kind",
+    "boundary",
+    "admissionRef",
+    "observer",
+    "observedAt",
+    "originDigest",
+    "targetRecord",
+    "decisionRecord",
+    "afterDigest",
+    "build",
+    "target",
+    "runRef",
+    "scenes",
+    "impact"
+  ],
+  "additionalProperties": false
+}

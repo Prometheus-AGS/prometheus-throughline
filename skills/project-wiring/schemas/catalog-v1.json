@@ -1,0 +1,4148 @@
+{
+ "schemaVersion": 1,
+ "defaults": {
+  "limits": {
+   "milliseconds": 1000,
+   "outputBytes": 16384
+  },
+  "order": 100
+ },
+ "points": {
+  "origin.loaded": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+     },
+     "labels": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "title",
+      "labels"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    }
+   ]
+  },
+  "origin.review-ready": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+     },
+     "labels": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "title",
+      "labels"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    }
+   ]
+  },
+  "brief.prepared": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "wordingGuidance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "format": {
+        "type": "string",
+        "enum": [
+         "plain",
+         "markdown",
+         "outline"
+        ]
+       },
+       "supplementalNotes": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "wordingGuidance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "plain",
+       "markdown",
+       "outline"
+      ]
+     },
+     "supplementalNotes": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "wordingGuidance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "format": {
+        "type": "string",
+        "enum": [
+         "plain",
+         "markdown",
+         "outline"
+        ]
+       },
+       "supplementalNotes": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "wordingGuidance",
+      "format",
+      "supplementalNotes"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    }
+   ]
+  },
+  "prompt.prepared": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "wordingGuidance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "format": {
+        "type": "string",
+        "enum": [
+         "plain",
+         "markdown",
+         "outline"
+        ]
+       },
+       "supplementalNotes": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "wordingGuidance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "plain",
+       "markdown",
+       "outline"
+      ]
+     },
+     "supplementalNotes": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "wordingGuidance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "format": {
+        "type": "string",
+        "enum": [
+         "plain",
+         "markdown",
+         "outline"
+        ]
+       },
+       "supplementalNotes": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "wordingGuidance",
+      "format",
+      "supplementalNotes"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    }
+   ]
+  },
+  "prototype.generated": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "caption": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "caption": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+     },
+     "labels": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "caption": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "caption",
+      "labels"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    }
+   ]
+  },
+  "prototype.imported": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "caption": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "caption": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+     },
+     "labels": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "caption": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "caption",
+      "labels"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    }
+   ]
+  },
+  "prototype.reviewed": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "caption": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "caption": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+     },
+     "labels": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "caption": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       },
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "caption",
+      "labels"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    },
+    {
+     "handler": "review-export",
+     "kind": "action",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+     },
+     "overridable": []
+    }
+   ]
+  },
+  "feedback.accepted": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "groupLabels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "groupLabels": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "groupLabels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "groupLabels"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    }
+   ]
+  },
+  "iteration.completed": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "groupLabels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "groupLabels": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "groupLabels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "groupLabels"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    }
+   ]
+  },
+  "adoption.packet-prepared": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "layout": {
+        "type": "string",
+        "enum": [
+         "summary",
+         "table",
+         "detailed"
+        ]
+       },
+       "explanation": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "layout": {
+      "type": "string",
+      "enum": [
+       "summary",
+       "table",
+       "detailed"
+      ]
+     },
+     "explanation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "layout": {
+        "type": "string",
+        "enum": [
+         "summary",
+         "table",
+         "detailed"
+        ]
+       },
+       "explanation": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "layout",
+      "explanation"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    }
+   ]
+  },
+  "adoption.decision-recorded": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "layout": {
+        "type": "string",
+        "enum": [
+         "summary",
+         "table",
+         "detailed"
+        ]
+       },
+       "explanation": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "layout": {
+      "type": "string",
+      "enum": [
+       "summary",
+       "table",
+       "detailed"
+      ]
+     },
+     "explanation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "layout": {
+        "type": "string",
+        "enum": [
+         "summary",
+         "table",
+         "detailed"
+        ]
+       },
+       "explanation": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "layout",
+      "explanation"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    }
+   ]
+  },
+  "evidence.received": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       },
+       "layout": {
+        "type": "string",
+        "enum": [
+         "summary",
+         "table",
+         "detailed"
+        ]
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "labels": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     },
+     "layout": {
+      "type": "string",
+      "enum": [
+       "summary",
+       "table",
+       "detailed"
+      ]
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       },
+       "layout": {
+        "type": "string",
+        "enum": [
+         "summary",
+         "table",
+         "detailed"
+        ]
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "labels",
+      "layout"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    }
+   ]
+  },
+  "evidence.reconciled": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       },
+       "layout": {
+        "type": "string",
+        "enum": [
+         "summary",
+         "table",
+         "detailed"
+        ]
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "labels": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     },
+     "layout": {
+      "type": "string",
+      "enum": [
+       "summary",
+       "table",
+       "detailed"
+      ]
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       },
+       "layout": {
+        "type": "string",
+        "enum": [
+         "summary",
+         "table",
+         "detailed"
+        ]
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "labels",
+      "layout"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    }
+   ]
+  },
+  "outcome.drafted": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "style": {
+        "type": "string",
+        "enum": [
+         "plain",
+         "concise",
+         "narrative"
+        ]
+       },
+       "layout": {
+        "type": "string",
+        "enum": [
+         "summary",
+         "table",
+         "detailed"
+        ]
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "style": {
+      "type": "string",
+      "enum": [
+       "plain",
+       "concise",
+       "narrative"
+      ]
+     },
+     "layout": {
+      "type": "string",
+      "enum": [
+       "summary",
+       "table",
+       "detailed"
+      ]
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "style": {
+        "type": "string",
+        "enum": [
+         "plain",
+         "concise",
+         "narrative"
+        ]
+       },
+       "layout": {
+        "type": "string",
+        "enum": [
+         "summary",
+         "table",
+         "detailed"
+        ]
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "style",
+      "layout"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    }
+   ]
+  },
+  "outcome.finalized": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "style": {
+        "type": "string",
+        "enum": [
+         "plain",
+         "concise",
+         "narrative"
+        ]
+       },
+       "layout": {
+        "type": "string",
+        "enum": [
+         "summary",
+         "table",
+         "detailed"
+        ]
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "style": {
+      "type": "string",
+      "enum": [
+       "plain",
+       "concise",
+       "narrative"
+      ]
+     },
+     "layout": {
+      "type": "string",
+      "enum": [
+       "summary",
+       "table",
+       "detailed"
+      ]
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "style": {
+        "type": "string",
+        "enum": [
+         "plain",
+         "concise",
+         "narrative"
+        ]
+       },
+       "layout": {
+        "type": "string",
+        "enum": [
+         "summary",
+         "table",
+         "detailed"
+        ]
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "style",
+      "layout"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    }
+   ]
+  },
+  "reflection.prepared": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "sectionOrder": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "enum": [
+          "observations",
+          "limits",
+          "follow-ups"
+         ]
+        },
+        "uniqueItems": true,
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "sectionOrder": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "observations",
+        "limits",
+        "follow-ups"
+       ]
+      },
+      "uniqueItems": true,
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "labels": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "sectionOrder": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "enum": [
+          "observations",
+          "limits",
+          "follow-ups"
+         ]
+        },
+        "uniqueItems": true,
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "sectionOrder",
+      "labels"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    }
+   ]
+  },
+  "reflection.finalized": {
+   "version": 1,
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "originDigest": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+       },
+       "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       }
+      },
+      "required": [
+       "originDigest",
+       "sceneId"
+      ]
+     },
+     "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "sectionOrder": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "enum": [
+          "observations",
+          "limits",
+          "follow-ups"
+         ]
+        },
+        "uniqueItems": true,
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     }
+    },
+    "required": [
+     "context",
+     "projection"
+    ]
+   },
+   "delta": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "sectionOrder": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "observations",
+        "limits",
+        "follow-ups"
+       ]
+      },
+      "uniqueItems": true,
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "labels": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": []
+   },
+   "validator": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "continue",
+       "block",
+       "request-revision"
+      ]
+     },
+     "diagnostics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      }
+     }
+    },
+    "required": [
+     "decision",
+     "diagnostics"
+    ]
+   },
+   "action": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "effect": {
+      "const": "export-review-reference"
+     },
+     "originDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "recordDigest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+     },
+     "point": {
+      "type": "string",
+      "enum": [
+       "origin.loaded",
+       "origin.review-ready",
+       "brief.prepared",
+       "prompt.prepared",
+       "prototype.generated",
+       "prototype.imported",
+       "prototype.reviewed",
+       "feedback.accepted",
+       "iteration.completed",
+       "adoption.packet-prepared",
+       "adoption.decision-recorded",
+       "evidence.received",
+       "evidence.reconciled",
+       "outcome.drafted",
+       "outcome.finalized",
+       "reflection.prepared",
+       "reflection.finalized"
+      ]
+     }
+    },
+    "required": [
+     "effect",
+     "originDigest",
+     "sceneId",
+     "recordDigest",
+     "point"
+    ]
+   },
+   "limits": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milliseconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "outputBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+     }
+    },
+    "required": [
+     "milliseconds",
+     "outputBytes"
+    ]
+   },
+   "builtins": [
+    {
+     "handler": "render",
+     "kind": "filter",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "sectionOrder": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "enum": [
+          "observations",
+          "limits",
+          "follow-ups"
+         ]
+        },
+        "uniqueItems": true,
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "labels": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 160
+        }
+       }
+      },
+      "required": []
+     },
+     "overridable": [
+      "sectionOrder",
+      "labels"
+     ]
+    },
+    {
+     "handler": "review-gate",
+     "kind": "validator",
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "continue",
+         "block",
+         "request-revision"
+        ]
+       },
+       "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+       }
+      },
+      "required": [
+       "decision",
+       "message"
+      ]
+     },
+     "overridable": []
+    }
+   ]
+  }
+ }
+}
