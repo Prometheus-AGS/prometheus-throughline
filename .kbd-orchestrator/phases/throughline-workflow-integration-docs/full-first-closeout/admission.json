@@ -1,0 +1,235 @@
+{
+  "boundary": "B5",
+  "schema": "throughline-full-first-admission-v1",
+  "phase": "throughline-workflow-integration-docs",
+  "contractDigest": "591b4aaa1ca2242fffbadc97c38211ddd3933228fe3f3b5db053e85f1c37eb1a",
+  "bindingRevision": 7,
+  "decision": "contract-adoption-throughline-workflow-integration-docs-591b4aaa",
+  "nonce": "74b018d4fc6f9e4186a9bfc05f39a7618a0b8dd400462fad",
+  "base": "b44bbac79df7fc9cf4d63d7b7e9535deaea4c930",
+  "throughline": "ab9fe746ea3978b4a98532d225c95aab978469a9",
+  "source": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate",
+  "host": "000ffebe1470a6aba3b069d146f80c844b1e4beb",
+  "hostRoot": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/integration-docs-b4-final/run/host",
+  "hostBinary": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/integration-docs-b4-final/run/setup/target/debug/prometheus",
+  "nodePath": "/Users/gqadonis/.volta/tools/image/node/24.18.0/bin/node",
+  "packSha256": "444f62cd07a40676f25f45ec73f4765b749a2205d1fd7b09751bbbd088727e5e",
+  "ownerPublic": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/owner.pub",
+  "observerPublic": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/observer.pub",
+  "observerAllowed": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/observer.allowed",
+  "evidence": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/evidence",
+  "cases": [
+    "WI-01",
+    "WI-03",
+    "WI-04",
+    "WI-05"
+  ],
+  "firstPublicationAuthorized": false,
+  "maxRuns": 1,
+  "limits": {
+    "phaseCalls": 800,
+    "phaseMinutes": 480,
+    "automaticRetries": 0,
+    "latestStartUtc": "2026-11-27T23:29:00Z",
+    "observerWindowMinutes": 15
+  },
+  "full": {
+    "platform": "local macOS",
+    "distribution": "Prometheus Full Codex plugin payload 1.19.0",
+    "path": "dist/plugins/codex/prometheus-skill-pack",
+    "tree": "6ac414f1631174452daca8ee1978f19f1e0e5629",
+    "fileCount": 2342,
+    "inventorySha256": "f4cb7d57f583e2a90d5c3cebc8b2139d4ed30597373729af03d21fc3992a6318"
+  },
+  "commands": [
+    [
+      "/Users/gqadonis/.volta/tools/image/node/24.18.0/bin/node",
+      "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/verification/full-first.mjs",
+      "qualify",
+      "--admission",
+      "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/admission.json"
+    ],
+    [
+      "/Users/gqadonis/.volta/tools/image/node/24.18.0/bin/node",
+      "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/verification/full-first.mjs",
+      "readback",
+      "--admission",
+      "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/admission.json"
+    ]
+  ],
+  "observerProtocol": {
+    "proofRequests": [
+      "direct",
+      "evaluator",
+      "replay",
+      "negative"
+    ],
+    "additionalHostFixtures": [
+      "missed",
+      "unmet"
+    ],
+    "runRef": "<packet nonce>-<fixture label>",
+    "admissionRef": "SHA-256 of exact signed admission bytes",
+    "negativeBuild": "The observer may sign a deliberately incompatible binding to the selected After under an independently observed second build, keeping the same target; that control is excluded from passing evidence.",
+    "negativeKey": "Use a separate disposable synthetic signer on unchanged observation bytes and leave operator-selected trust fixed.",
+    "agent": "Northwind SSHSIG readiness and report under throughline-full-first-observation-v1, raw Ed25519 for independently observed local fixture evidence."
+  },
+  "observerCommand": [
+    "/Users/gqadonis/.volta/tools/image/node/24.18.0/bin/node",
+    "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/verification/full-witness.mjs",
+    "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/admission.json"
+  ],
+  "inputs": [
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/README.md",
+      "sha256": "b3c67d2aea8219a5a5c124228298c6f77c63dbfb225c6ba40638d5d0240bd8f4"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/docs/README.md",
+      "sha256": "2c17a51404752ff851dd91d431051d536245f77ec6ebe65930ddf7dae12dbf6d"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/verification/README.md",
+      "sha256": "190b8443ca2ccb53bdb05ae53d224f210599a1ae0e13e2d44812d02d36076d9c"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/verification/full-cases.mjs",
+      "sha256": "af8ae9b7210c862286e8fb3e22ff3fa2d540f20106307aa328f35c0f9f9b9205"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/verification/full-first.mjs",
+      "sha256": "17684b8be561b55516a0b9654ba877511c61b94d769b77fc9ec05e69b1b986ef"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/verification/full-host.mjs",
+      "sha256": "12ac639482b0030458d0a126a323a613fd0e270c94e2f0c065542065fa3274e9"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/verification/full-witness.mjs",
+      "sha256": "e3f8a785fb3eaff529d1643030c7cb2738d1bdbac6317f2a71a4ad4b89e98a94"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/verification/wi01-standalone.mjs",
+      "sha256": "aa5cfa315600beed985a2b61b4d442dadeafdc19a45ff8ca9e7db14981130fc2"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/verification/wi01-kbd.mjs",
+      "sha256": "20e0abe589c0a82d55cfc43c217f048b91fed983afbaafa2af40e1b5189528ec"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/verification/workflow-fixtures/reading-queue.mjs",
+      "sha256": "bcfb74dec6f897db5ae620ca4c4797f75bbf9b02f4e08c6f7ab0d72fa7d03f47"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/verification/workflow-fixtures/origin-A.json",
+      "sha256": "413d1a5172c2055dfccd3db00af7e990d8e13700ce19dcd2a3562c9efc478f92"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/verification/workflow-fixtures/origin-B.json",
+      "sha256": "e9cc973536bea6f92dd4111207a42939a914b95951f87c8bac9097ee49746754"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/verification/workflow-fixtures/after-A.json",
+      "sha256": "3a8bb60d12f50fe39ba48ffdae2ab83bdf4284fb5b82992cf8ca3c3a79dc949b"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/candidate/verification/workflow-fixtures/after-B.json",
+      "sha256": "883dc6d586639d17a0a04869dfe68503ead7da425a78f18c5a3a7b5e7552770c"
+    },
+    {
+      "path": "/Users/gqadonis/.volta/tools/image/node/24.18.0/bin/node",
+      "sha256": "c5afe80c9fd47c0e1ba3a7221173d061dae04577acc67e21e945d16e34c696c8"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/integration-docs-b4-final/run/setup/target/debug/prometheus",
+      "sha256": "8d52bfc6f29f29683c5b46c71e16b063b43414e567da655600fe46d150f4f12d"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/integration-docs-b4-final/run/host/scripts/tests/lib/kbd-phase-closure-adapter.mjs",
+      "sha256": "3c9d880fda75c490e034d60bf7d22d81aa7538edb520aacb0197b38232565a6a"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/integration-docs-b4-final/run/host/dist/plugins/codex/prometheus-skill-pack/.codex-plugin/plugin.json",
+      "sha256": "86a0a2e81225d131361b82d988aa73673771c609aa9fb94e8fc0110ed9ad55f1"
+    },
+    {
+      "path": "/Users/gqadonis/Projects/prometheus/prometheus-throughline/.kbd-orchestrator/phases/throughline-workflow-integration-docs/full-first-freeze-budget.proposed.json",
+      "sha256": "db26a8316b3b534cc3b9d96b5c28f301f3617795e309aa400e62ad54e8448489"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/work/load-wi01-observer.mjs",
+      "sha256": "9ad4c4499624adbe9ea5a2571550341ad2b3ed5252af41681f92cdc1789cfb86"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/work/start-full-first-witness.sh",
+      "sha256": "badd3f00eb1dbb3c7b851ca8739eafcf397dc85bc7811f667191b21ad7845c2f"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-amendment/full-first.unsigned.json",
+      "sha256": "f17b03b7b38c48a7a05494a8228dce07e57aa68025e708dc0290dd855e0b5356"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-amendment/full-first.unsigned.json.sig",
+      "sha256": "fb204e9abe2f6e70a0ccaecdb4f38fe0d6a10a321c918191bdea539f3aed6735"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-amendment/full-first-freeze-budget.unsigned.json",
+      "sha256": "1b07f1a2ef96474482613ea435b538d406fa2aad4d2a816f58dbc239ea1c9635"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-amendment/full-first-freeze-budget.unsigned.json.sig",
+      "sha256": "208ec56e54f771eea27c539fbc0dce6d4b61f65ef93c91047146b55377d4bdb4"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/owner.allowed",
+      "sha256": "5ef172d43d3327b297af5594b2d9cc4ee008b2967c4e936c9190978ec5e6f26c"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/observer.allowed",
+      "sha256": "aa73b05439ad2453f6cd48d408603313e64d548e9f1701389beb6819f49a8523"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/owner.pub",
+      "sha256": "007cf7e3a0af048ecfe4b14503a21bb3432ced4d82fa978f35feef093b84b28f"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/observer.pub",
+      "sha256": "95c8446f91ef70d26b02d0f271dce3e499bbb40448ed222718d53af740ae46ac"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/full-first-qualification/observer-spki.pem",
+      "sha256": "f334f12fc03a05bf362e35222cd2f3246e584838469b8c66860939812479bc1e"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/integration-wi01-b5-rerun-1/admission.json",
+      "sha256": "0b7ea1133a25162eed3b4b2ec32e2424a26db1057b77b15c40d1807d54a65303"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/integration-wi01-b5-rerun-1/admission.json.sig",
+      "sha256": "1509b56d7875c61f3369bca5404590a619288c7786007539d3b68b415886e75c"
+    },
+    {
+      "path": "/Users/gqadonis/Documents/Codex/2026-11-25/throughline-origin-story/outputs/integration-wi01-b5/evidence/terminal.json",
+      "sha256": "a21b3b8faa805a17d6f826d72e015d70326ef7a4704c2ad4926c36d61cc95619"
+    }
+  ],
+  "standaloneControl": "No terminal receipt existed for the prior repaired WI-01 packet at freeze. Measure the fresh standalone installation controls inside this single pass.",
+  "effects": [
+    "Use only fresh local synthetic project, operator, installation, work and evidence directories. Build/install the standalone pack and use the pinned Full payload, actual host binary, direct close and installed evaluator. No shared/global installation.",
+    "Generate isolated fixture identities and record explicitly scripted prototype decisions. The disposable KBD operator may sign a synthetic unmet/withdrawn fixture exit. No real user adoption or measured impact.",
+    "Register a project-specific consumer, compare scoped evidence, exercise missed delivery, interrupt one synthetic consumer after append and before acknowledgement, reconcile and race duplicate notifications in the disposable fixture. Retain raw commands, closure keys and immutable ledgers.",
+    "A separately controlled Northwind session may enable only its pinned identity in an ephemeral SSH agent for this admission, sign readiness, independently execute the frozen reading-queue fixture locally, issue bounded raw Ed25519 observations and sign per-criterion readback. Producer has no signer socket. No shell hooks or external requests.",
+    "One measured invocation; readback is read-only. Collect PASS, FAIL, BLOCKED or NOT_EXERCISED per criterion, preserve every failure and stop without repair or retry."
+  ],
+  "externalEffects": [],
+  "exclusions": [
+    "Mini",
+    "OpenSpec",
+    "Spec Kit",
+    "Pages",
+    "Windows",
+    "services",
+    "push, publication and release"
+  ],
+  "claim": "One standalone pack and optional Full pairing. Eligibility for a verified Outcome requires actual scoped independent evidence. Synthetic workflow observations do not establish production deployment or user impact."
+}

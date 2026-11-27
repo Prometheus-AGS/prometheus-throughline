@@ -40,7 +40,7 @@ synthetic UAR and PatientGPT fixtures separate from live data.
 
 Use Storyteller locally to develop an Origin Story and record an Outcome. Throughline ships as its own skills package. Install and enable the project-specific consumer separately when pairing it with Prometheus Full.
 
-The current qualification milestone covers standalone use and Full 1.19.0 on macOS. The intended paired workflow creates one logical Outcome per eligible KBD closure, binds it to the Origin, scene, build, target and independent evidence, and reuses that Outcome on duplicate delivery. Missing proof keeps the Outcome open. Full pairing awaits an admitted behavioral run. See the [operator binding and recovery guide](skills/storyteller/references/kbd-intake.md).
+Standalone use and optional Full 1.19.0 pairing passed local macOS qualification on candidate `ab9fe746ea39`. Both direct KBD closure and the installed Full evaluator produced one evidence-linked Outcome per eligible closure. Replays preserved the same logical Outcome, and missing proof kept claims open. See the [operator binding and recovery guide](skills/storyteller/references/kbd-intake.md).
 
 Mini pairing and KnowMe Pages are follow-on milestones. OpenSpec and Spec Kit adapters are parked. First publication requires a separate approval.
 

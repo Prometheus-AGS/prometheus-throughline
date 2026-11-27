@@ -1,0 +1,100 @@
+{
+  "phase": "throughline-workflow-integration-docs",
+  "projectId": "0c54d44d-3221-4028-824e-87354bdaa2b0",
+  "runId": "phase-1-confirmed-story-20261122T010245Z",
+  "contractDigest": "216a5e518f1d34e9d2bebe0dcca38ff3e1503e3fd62483f68476a6d6827e3c34",
+  "boundary": "B5",
+  "originalAdmissionContract": "591b4aaa1ca2242fffbadc97c38211ddd3933228fe3f3b5db053e85f1c37eb1a",
+  "throughline": "ab9fe746ea3978b4a98532d225c95aab978469a9",
+  "host": "000ffebe1470a6aba3b069d146f80c844b1e4beb",
+  "sourceDigests": {
+    "bin/throughline.mjs": "cbd5d6fa331c9808ab909a034e7ea73dc3b8da808dd8a7767d0b852e71017381",
+    "skills/project-wiring/scripts/contracts.mjs": "29a2d5a57d4f78aa7a03947ac857e0185665b6bf42ec60fea6a1580031652b70",
+    "skills/project-wiring/scripts/files.mjs": "4cb69375d4cad5f96e88f06e0ff262f65364262f7ac66a988667b166e6c55312",
+    "skills/project-wiring/scripts/registry.mjs": "e5b0901252b1a92a1919e65670268a985dd65b401856ed963b535574a7d20eff",
+    "skills/project-wiring/scripts/runtime.mjs": "cc1bd1d8ba7e56642ba62c5a24446880b4274bc7793ab6df71b61e9f47c1757b",
+    "skills/project-wiring/scripts/wiring.mjs": "2cb670b05622c7328db5c4d420df3dd8240fed90a45825d12fc6f49f4eca6688",
+    "skills/storyteller/scripts/confirmation.mjs": "6a5b32643d3e686cb430d4d003bf9b631a042d4c74f7e4405040ac8206a138ba",
+    "skills/storyteller/scripts/host-finalize.mjs": "12ad7cfd5bc63eb7068dca3c19140e4ca15770f662c95b3b3c3a2ef6eef70c54",
+    "skills/storyteller/scripts/kbd-intake.mjs": "2be6e36d86cf2a2d811885e8759132190f485d37808cd6bd24c5a46d66f6e0d9",
+    "skills/storyteller/scripts/lifecycle-evidence.mjs": "b981dbec0cc03f1ede7aa5e5d5855538b99f827a8ab5cb63174dfb97c4a535ae",
+    "skills/storyteller/scripts/lifecycle-prototype.mjs": "0e893ca08546ca17b8d7b00f1b329a9e15c1d4943b1bdd545829d0df175df63a",
+    "skills/storyteller/scripts/lifecycle-render.mjs": "9b12062d4b85b6079975fa48037576303aa0c1dc76f2eba4cf0c4e1c5632672c",
+    "skills/storyteller/scripts/lifecycle-store.mjs": "44f07ca697717e17fa14c7d635ad1b79161adfd43fa291ca4e386ed767511b22",
+    "skills/storyteller/scripts/lifecycle.mjs": "516d952611b89693772c21c26779d8fb4a614ee0c757992c5674fc6277b54857",
+    "skills/storyteller/scripts/throughline.mjs": "2bb4d05aa6aa8d0a35bde0e2c1ad577ffaf29eb0179821c018c4ba9db607ef75",
+    "skills/storyteller/scripts/workflow-intake.mjs": "c7b698d7fd35064f7c67ade48a977e790487390d850e467b5dd8a61a5f6ff87c",
+    "verification/full-cases.mjs": "af8ae9b7210c862286e8fb3e22ff3fa2d540f20106307aa328f35c0f9f9b9205",
+    "verification/full-first.mjs": "17684b8be561b55516a0b9654ba877511c61b94d769b77fc9ec05e69b1b986ef",
+    "verification/full-host.mjs": "12ac639482b0030458d0a126a323a613fd0e270c94e2f0c065542065fa3274e9",
+    "verification/full-witness.mjs": "e3f8a785fb3eaff529d1643030c7cb2738d1bdbac6317f2a71a4ad4b89e98a94",
+    "verification/wi01-standalone.mjs": "aa5cfa315600beed985a2b61b4d442dadeafdc19a45ff8ca9e7db14981130fc2",
+    "verification/wi01-kbd.mjs": "20e0abe589c0a82d55cfc43c217f048b91fed983afbaafa2af40e1b5189528ec",
+    "verification/workflow-fixtures/reading-queue.mjs": "bcfb74dec6f897db5ae620ca4c4797f75bbf9b02f4e08c6f7ab0d72fa7d03f47",
+    "verification/workflow-fixtures/origin-A.json": "413d1a5172c2055dfccd3db00af7e990d8e13700ce19dcd2a3562c9efc478f92",
+    "verification/workflow-fixtures/origin-B.json": "e9cc973536bea6f92dd4111207a42939a914b95951f87c8bac9097ee49746754",
+    "verification/workflow-fixtures/after-A.json": "3a8bb60d12f50fe39ba48ffdae2ab83bdf4284fb5b82992cf8ca3c3a79dc949b",
+    "verification/workflow-fixtures/after-B.json": "883dc6d586639d17a0a04869dfe68503ead7da425a78f18c5a3a7b5e7552770c",
+    ".kbd-orchestrator/phases/throughline-workflow-integration-docs/full-first-closeout/admission.json": "cd0a7862918a5d5d68857ab849552ea20190e3dd2ae8c9e322ee72f23e8f1430",
+    ".kbd-orchestrator/phases/throughline-workflow-integration-docs/full-first-closeout/admission.json.sig": "76ffe7438ca38da0adc516daf44339b238b0e70250712eee015ffe1be72316ff",
+    ".kbd-orchestrator/phases/throughline-workflow-integration-docs/full-first-closeout/measurement.json": "d1080bc46f29ff97ea571bbb1945432392170b3299d0d63978a076b440c5fb1a",
+    ".kbd-orchestrator/phases/throughline-workflow-integration-docs/full-first-closeout/observer.allowed": "aa73b05439ad2453f6cd48d408603313e64d548e9f1701389beb6819f49a8523",
+    ".kbd-orchestrator/phases/throughline-workflow-integration-docs/full-first-closeout/observer.json": "887a53f0adb38b4910bd494ff104d8fc1347d57c474efbf69ec62c0ad9110723",
+    ".kbd-orchestrator/phases/throughline-workflow-integration-docs/full-first-closeout/observer.json.sig": "d1920b1d93a74f266b5f4b32e2218cdb58ad26da74499b5cfeda7bc8d0752978",
+    ".kbd-orchestrator/phases/throughline-workflow-integration-docs/full-first-closeout/outcome-and-reflection.md": "097c2fa638ed7b563fde513536d1cd8dfe0c8e9028e706c94bf9d74fb08e433b",
+    ".kbd-orchestrator/phases/throughline-workflow-integration-docs/full-first-closeout/owner.allowed": "5ef172d43d3327b297af5594b2d9cc4ee008b2967c4e936c9190978ec5e6f26c",
+    ".kbd-orchestrator/phases/throughline-workflow-integration-docs/full-first-closeout/terminal.json": "312d1956253c244cde43a8cc3f0df26aa68714dddb431c4cc66d1ab7e7d570b5"
+  },
+  "scenarios": [
+    {
+      "id": "WI-01",
+      "status": "PASS",
+      "attempted": "Exercised the installed standalone story and a separate bare KBD close.",
+      "observed": "Standalone produced an open Outcome and Reflection; the host closed without a Throughline consumer.",
+      "evidence": ".kbd-orchestrator/phases/throughline-workflow-integration-docs/full-first-closeout/terminal.json#/results/WI-01"
+    },
+    {
+      "id": "WI-03",
+      "status": "PASS",
+      "attempted": "Closed via both direct CLI and installed Full evaluator with two project identities.",
+      "observed": "Each eligible closure produced exactly one linked verified Outcome in its selected project.",
+      "evidence": ".kbd-orchestrator/phases/throughline-workflow-integration-docs/full-first-closeout/terminal.json#/results/WI-03"
+    },
+    {
+      "id": "WI-04",
+      "status": "PASS",
+      "attempted": "Exercised lost acknowledgement, concurrent replay, missed delivery and later valid proof.",
+      "observed": "Recovery preserved a single logical Outcome and appended one revision for fresh proof.",
+      "evidence": ".kbd-orchestrator/phases/throughline-workflow-integration-docs/full-first-closeout/terminal.json#/results/WI-04"
+    },
+    {
+      "id": "WI-05",
+      "status": "PASS",
+      "attempted": "Exercised missing prerequisites, incomplete and withdrawn proof, bad signatures and wrong build.",
+      "observed": "Intake deferred or stayed open as applicable. Invalid submissions preserved the existing evidence and ledger.",
+      "evidence": ".kbd-orchestrator/phases/throughline-workflow-integration-docs/full-first-closeout/terminal.json#/results/WI-05"
+    }
+  ],
+  "budgetConsumption": {
+    "source": "Cumulative distinct harness calls and rounded-up elapsed wall time since 2026-11-27T15:49:00.000Z sampled 2026-11-27T21:50:48.482Z; two authorized WI-01 repairs (scope fixture and C-ABSENT-1); conservative no-progress estimate counts both failed boundary attempts.",
+    "values": {
+      "timeMinutes": {
+        "class": "estimate",
+        "value": 362
+      },
+      "toolCalls": {
+        "class": "measured",
+        "value": 839
+      },
+      "repairAttempts": {
+        "class": "measured",
+        "value": 2
+      },
+      "noProgress": {
+        "class": "estimate",
+        "value": 2
+      }
+    }
+  },
+  "reflection": ".kbd-orchestrator/phases/throughline-workflow-integration-docs/full-first-closeout/outcome-and-reflection.md"
+}

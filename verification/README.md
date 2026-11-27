@@ -1,6 +1,6 @@
 # Attended local installed verification
 
-NOT_EXERCISED. Do not run any file in this directory before exact B4 admission.
+This opening section describes the original attended packet. The completed Full-first run is documented below. Each execution requires exact boundary admission.
 The positive command owns one live process and pauses on original human/harness
 inputs. The negative command reads the same retained observations without product
 execution or writes. No service, remote model call, installer outside the admitted
@@ -121,7 +121,7 @@ Windows, publication, service integration and deployment remain NOT_EXERCISED.
 
 ## Standalone and Prometheus Full qualification
 
-The Full-first packet exercises four local criteria on macOS. Throughline is installed separately. The runner installs the pinned Full 1.19.0 Codex payload into disposable fixture homes and invokes the selected host binary and the installed evaluator. This qualification covers CLI close behavior and delivery through the project consumer. Harness UI discovery and global installation are outside its claim.
+The Full-first packet passed WI-01, WI-03, WI-04 and WI-05 on macOS with Throughline `ab9fe746ea39` and host `000ffebe1470`. See the [phase Outcome, Reflection and retained receipts](../.kbd-orchestrator/phases/throughline-workflow-integration-docs/full-first-closeout/outcome-and-reflection.md). Windows remains unverified. Throughline is installed separately. The runner installs the pinned Full 1.19.0 Codex payload into disposable fixture homes and invokes the selected host binary and the installed evaluator. This qualification covers CLI close behavior and delivery through the project consumer. Harness UI discovery and global installation are outside its claim.
 
 | Criterion | What the observer can check |
 | --- | --- |
@@ -132,4 +132,4 @@ The Full-first packet exercises four local criteria on macOS. Throughline is ins
 
 The owner signs the exact admission in namespace `throughline-full-first-admission-v1`. The Northwind custodian runs `verification/full-witness.mjs` with the absolute packet path from a separate authorized SSH-agent session. The witness observes the synthetic local reading queue and signs readiness and its final report for that packet. The runner has no access to the observer agent.
 
-Use the signed packet’s frozen executable paths to invoke `verification/full-first.mjs qualify --admission <absolute-packet-path>` once. Then use `readback` in place of `qualify` to inspect the terminal receipt and independently signed findings. Only the terminal receipt and matching evidence establish the verdict. A signature on the admission authorizes the run. Publication remains separately gated.
+The Full-first admission has been consumed. Use the frozen runner’s `readback --admission <absolute-packet-path>` command to inspect the retained evidence. Another qualification run requires fresh admission. First publication requires separate approval.
