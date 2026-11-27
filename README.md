@@ -36,11 +36,13 @@ always unadopted. Reconciliation checks supplied metadata and an Origin Story di
 it cannot authenticate a receipt or prove that a release happened. Keep the
 synthetic UAR and PatientGPT fixtures separate from live data.
 
-## Optional workflows and KnowMe documentation
+## Standalone and optional Prometheus Full pairing
 
-The integration candidate adds Outcome intake for a KBD phase, an OpenSpec 2.1.1 archived change, or a Spec Kit 1.4.5 feature. Choose the project and source explicitly. Independent observation of the selected build and scenes supplies delivery evidence. A user working without any host can follow the standalone Storyteller lifecycle.
+Use Storyteller locally to develop an Origin Story and record an Outcome. Throughline ships as its own skills package. Install and enable the project-specific consumer separately when pairing it with Prometheus Full.
 
-The [KnowMe documentation site source](website/) covers all four paths. The [GitHub Pages operator guide](docs/engineering/github-pages.md) describes how the private repository publishes a reviewed static artifact. This candidate awaits B4 qualification and separate first-publication approval.
+The current qualification milestone covers standalone use and Full 1.19.0 on macOS. The intended paired workflow creates one logical Outcome per eligible KBD closure, binds it to the Origin, scene, build, target and independent evidence, and reuses that Outcome on duplicate delivery. Missing proof keeps the Outcome open. Full pairing awaits an admitted behavioral run. See the [operator binding and recovery guide](skills/storyteller/references/kbd-intake.md).
+
+Mini pairing and KnowMe Pages are follow-on milestones. OpenSpec and Spec Kit adapters are parked. First publication requires a separate approval.
 
 ## Continue the work
 Read canonical `prometheus kbd status --json` and the active phase method

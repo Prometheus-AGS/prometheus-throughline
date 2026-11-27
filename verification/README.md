@@ -117,3 +117,19 @@ interrupted command requires explicit reconciliation/continuation authority;
 already completed steps are never repeated. A live attended pause remains the
 same run. Original captures and journal must be preserved outside project state.
 Windows, publication, service integration and deployment remain NOT_EXERCISED.
+
+
+## Standalone and Prometheus Full qualification
+
+The Full-first packet exercises four local criteria on macOS. Throughline is installed separately. The runner installs the pinned Full 1.19.0 Codex payload into disposable fixture homes and invokes the selected host binary and the installed evaluator. This qualification covers CLI close behavior and delivery through the project consumer. Harness UI discovery and global installation are outside its claim.
+
+| Criterion | What the observer can check |
+| --- | --- |
+| WI-01 | Independent installations, the standalone story through open Outcome and Reflection, and a bare host close. |
+| WI-03 | Direct and evaluator closes automatically write the one matching verified Outcome. Its Origin revision, decision, build, target, closure key and observation identify the same journey. |
+| WI-04 | Loss of acknowledgment after append, concurrent replay, missed notification and late proof preserve one logical Outcome and its evidence history. |
+| WI-05 | Missing prerequisites, incomplete evidence, wrong build or signature, and withdrawn scope receive the appropriate open, rejected or deferred disposition. |
+
+The owner signs the exact admission in namespace `throughline-full-first-admission-v1`. The Northwind custodian runs `verification/full-witness.mjs` with the absolute packet path from a separate authorized SSH-agent session. The witness observes the synthetic local reading queue and signs readiness and its final report for that packet. The runner has no access to the observer agent.
+
+Use the signed packet’s frozen executable paths to invoke `verification/full-first.mjs qualify --admission <absolute-packet-path>` once. Then use `readback` in place of `qualify` to inspect the terminal receipt and independently signed findings. Only the terminal receipt and matching evidence establish the verdict. A signature on the admission authorizes the run. Publication remains separately gated.

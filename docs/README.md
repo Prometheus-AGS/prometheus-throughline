@@ -4,6 +4,8 @@ Start here if you know the job that needs to get better but not how to specify i
 Throughline gives the user a story they can correct, the builder a result to
 prove, and the reviewer evidence of what shipped. It does not grant approval.
 
+For the current standalone and Full-first milestone, use the [KBD close intake and recovery guide](../skills/storyteller/references/kbd-intake.md). It describes project registration, evidence binding and duplicate delivery. Full pairing is awaiting qualification. Mini and Pages are follow-on work. OpenSpec and Spec Kit are parked.
+
 | Document | Purpose |
 | --- | --- |
 | [Origin Story terminology](product/origin-story-terminology.md) | Preferred naming, standalone packaging and compatibility boundaries |
