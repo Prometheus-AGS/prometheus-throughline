@@ -3,14 +3,17 @@ import { assertSchema, catalog, contract, digestObject, fail, implementation, re
 import { encode, fingerprint, locked, owned, read, replace, roots } from './files.mjs';
 
 const empty = () => ({schemaVersion:1,entries:[]});
-function location(dirs,scope) {
+function scopeRoot(dirs,scope) {
   if (!['user','project'].includes(scope)) fail('select project or user scope');
-  return owned(dirs[scope],'.throughline','extensions.json');
+  return scope==='user' ? dirs.home : dirs.project;
+}
+function location(dirs,scope) {
+  return owned(scopeRoot(dirs,scope),'.throughline','extensions.json');
 }
 function pinned(dirs,scope,row) {
   if (row.handler!=='pinned-js') return implementation;
   if (!/^handlers\/[A-Za-z0-9_-]+\.mjs$/.test(row.source)) fail('pinned JavaScript must be one owned handlers/NAME.mjs file');
-  const bytes=read(owned(dirs[scope],'.throughline',...row.source.split('/')));
+  const bytes=read(owned(scopeRoot(dirs,scope),'.throughline',...row.source.split('/')));
   if (!bytes || sha(bytes)!==row.sha256) fail('pinned handler digest mismatch');
   if (row.failure!==(row.kind==='action'?'record':'block')) fail('incompatible pinned failure policy');
   return row.sha256;
