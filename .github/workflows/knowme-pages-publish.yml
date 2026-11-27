@@ -60,11 +60,10 @@ jobs:
         run: node scripts/pages/approval.mjs inspect "$RUNNER_TEMP/source/artifact.tar"
       - id: copy
         name: Stage original tar bytes for the Pages action in this run
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0, used by upload-pages-artifact v5.0.0
         with:
           name: github-pages
           path: ${{ runner.temp }}/source/artifact.tar
-          compression-level: 0
           retention-days: 7
           if-no-files-found: error
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
