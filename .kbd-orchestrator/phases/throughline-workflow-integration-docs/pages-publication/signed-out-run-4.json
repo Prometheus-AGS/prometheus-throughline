@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://prometheus-ags.github.io/prometheus-throughline/",
+    "status": 200,
+    "matches": true,
+    "observed": "Throughline"
+  },
+  {
+    "url": "https://prometheus-ags.github.io/prometheus-throughline/release.json",
+    "status": 200,
+    "matches": true,
+    "observed": "adad8615827e82fae5f4a8c35ee70e304a1b0c2c"
+  },
+  {
+    "url": "https://prometheus-ags.github.io/prometheus-throughline/guides/kbd/",
+    "status": 200,
+    "matches": true,
+    "observed": "Receive a KBD phase close | Throughline"
+  }
+]

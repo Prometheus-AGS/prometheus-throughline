@@ -1,0 +1,16 @@
+{
+  "revision": 112,
+  "event": "6d75c1ba-79d5-41dd-a389-33790d8cad48",
+  "phase": "complete",
+  "reflect": "complete",
+  "publication": {
+    "completed": 1,
+    "total": 1,
+    "status": "complete",
+    "summary": "First KnowMe Pages publication complete. Artifact 15235042200, run 4, signed-out homepage, release marker and nested guide verified. See decision knowme-pages-run-4-publication-reflection.",
+    "blockers": []
+  },
+  "decision": "knowme-pages-run-4-publication-reflection",
+  "blockers": 0,
+  "conflicts": 0
+}
