@@ -2,9 +2,9 @@
   "schemaVersion": "1.0",
   "kind": "after",
   "storyId": "B4-QUEUE-A",
-  "revision": "open-1",
-  "beforeRevision": "draft-1",
-  "beforeSha256": "e6643022afb4eb3ca6e685fb8b2070484def21a2e91df8d99a7a70dfd90740d0",
+  "revision": "open-2",
+  "beforeRevision": "draft-2",
+  "beforeSha256": "413d1a5172c2055dfccd3db00af7e990d8e13700ce19dcd2a3562c9efc478f92",
   "release": {
     "build": "walkthrough-only",
     "target": "local-reader-fixture",

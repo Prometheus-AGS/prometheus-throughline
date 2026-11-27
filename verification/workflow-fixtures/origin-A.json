@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "kind": "before",
   "storyId": "B4-QUEUE-A",
-  "revision": "draft-1",
+  "revision": "draft-2",
   "title": "Resume a reading queue after a refresh",
   "owner": "Study facilitator",
   "intentReview": "draft",
@@ -56,5 +56,18 @@
       ]
     }
   ],
-  "gaps": []
+  "gaps": [],
+  "prototype": {
+    "sceneIds": [
+      "RESUME"
+    ],
+    "question": "Can the reader identify the selected article on both sides of a simulated refresh?",
+    "task": "identify the selected article before and after refresh",
+    "decisionRule": "Retain the prototype for review if both states identify the same article. Keep runtime persistence open until independently observed.",
+    "devices": "Local desktop, plain text in reading order",
+    "designInputs": [
+      "Two synthetic article titles and a visible selection label"
+    ],
+    "simulationBoundary": "Static Markdown states simulate a refresh. Persistence, account sync and time saved are outside the prototype."
+  }
 }
