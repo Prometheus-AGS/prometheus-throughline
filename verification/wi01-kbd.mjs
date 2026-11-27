@@ -32,11 +32,11 @@ export function runKbd({hostRoot, hostBinary, work, env, run}) {
   checkAbsent(ctx, 'before');
   const contractPath = path.join(ctx.phaseDir, 'adopted-contract.json');
   const contract = JSON.parse(fs.readFileSync(contractPath));
-  contract.scenarioMatrix = [{...contract.scenarioMatrix[0], id: 'C-ABSENT',
+  contract.scenarioMatrix = [{...contract.scenarioMatrix[0], id: 'C-ABSENT-1',
     productionEntry: 'fresh KBD fixture project and operator home',
     oracle: 'No Throughline skills or close-consumer registration exist in this project and home.',
     evidence: 'before-inventory.json', negativeControl: 'A registered consumer or installed skill invalidates this fixture.'}];
-  contract.functionalScope = ['C-ABSENT'];
+  contract.functionalScope = ['C-ABSENT-1'];
   fs.writeFileSync(contractPath, JSON.stringify(contract, null, 2) + '\n');
   run('c-adoption', '/bin/bash', [path.join(hostRoot, 'shared/scripts/kbd-contract-adopt.sh'), path.relative(ctx.project, contractPath)], opts);
   const prefix = ['kbd', '--path', ctx.project];
@@ -50,7 +50,7 @@ export function runKbd({hostRoot, hostBinary, work, env, run}) {
   write(evidencePath, {phase: ctx.phase, projectId: bound.projectId, runId: bound.runId,
     contractDigest: bound.binding.contractDigest, sourceDigests: {'src.txt': sha(fs.readFileSync(path.join(ctx.project, 'src.txt')))},
     budgetConsumption: {source:'disposable C elapsed time and recorded fixture operations',values},
-    scenarios:[{id:'C-ABSENT',status:'PASS',attempted:'Inspected fresh project and operator home.',
+    scenarios:[{id:'C-ABSENT-1',status:'PASS',attempted:'Inspected fresh project and operator home.',
       observed:'All inventoried skill and registration paths are absent.',evidence:sha(fs.readFileSync(path.join(base, 'before-inventory.json')))}]});
   const closed = JSON.parse(run('c-close', hostBinary, [...prefix,'phase','close','--id',ctx.phase,'--evidence-file',evidencePath,'--disposition','pass'],opts));
   const view = JSON.parse(run('c-after-disposition',hostBinary,[...prefix,...disposition],opts));
